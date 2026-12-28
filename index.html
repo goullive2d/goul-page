@@ -206,6 +206,9 @@ section{margin-top:88px}
 .pfpl::before{content:'';width:56px;height:56px;border-radius:50%;background:rgba(20,22,28,.6) no-repeat center/24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
 .pfi.playing .pfpl{opacity:0}
 .pfe{padding:48px 0;text-align:center;color:var(--sub)}
+.pfl{display:flex;align-items:center;justify-content:center;gap:10px;padding:32px 0;color:var(--sub)}
+.pfl::before{content:'';width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);animation:pfspin .8s linear infinite}
+@keyframes pfspin{to{transform:rotate(360deg)}}
 
 /* 작업과정 */
 .tabs{display:inline-flex;gap:4px;padding:3px;margin-bottom:24px;background:var(--soft);border-radius:99px}
@@ -328,7 +331,8 @@ section{margin-top:88px}
 /* 전체화면 보기 */
 #lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,.94);cursor:zoom-out}
 #lb[hidden]{display:none}
-#lbc>img,#lbc>video{max-width:94vw;max-height:92vh;object-fit:contain;background:#fff;cursor:zoom-out}
+#lbc{width:94%;height:calc(100% - 112px);display:flex;align-items:center;justify-content:center}
+#lbc>img,#lbc>video{min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;background:#fff;cursor:zoom-out}
 #lb .lph{width:min(1000px,90vw);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--sub)}
 #lbx,.lbar{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;line-height:1;z-index:3}
 #lbx{top:calc(16px + env(safe-area-inset-top,0px));right:20px;width:40px;height:40px;font-size:24px}
@@ -568,11 +572,12 @@ function scHtml(x){
   const L=SHOWCASE.map(ytParse).filter(Boolean).reverse();if(!L.length)return'';
   return `<div class="pfr"><div class="pfrh"><small>${x.label}</small><b>${t(x.title)}</b><em>${L.length}</em></div><div class="pfv">${L.map((v,i)=>`<button class="pfi pfy" data-id="${v.id}" style="aspect-ratio:${v.short?'9/16':'16/9'};--r:${v.short?.5625:1.7778}" aria-label="${t(x.title)} ${i+1}">${ytThumb(v.id)}</button>`).join('')}</div></div>`;
 }
+const loadingHtml=()=>`<div class="pfl" role="status">${t('로딩중이에요')}</div>`;
 function pfR(){
   const g=$('#pfg'),sv={};
   g.querySelectorAll('.pfs').forEach(e=>sv[e.dataset.c]=e.scrollLeft);
-  if(!PF.length&&!SHOWCASE.length){g.innerHTML=pfDone?`<div class="pfe">${t('등록된 포트폴리오가 없습니다.')}</div>`:'';return}
-  g.innerHTML=PF_GROUPS.map(x=>{
+  if(!PF.length&&!SHOWCASE.length){g.innerHTML=pfDone?`<div class="pfe">${t('등록된 포트폴리오가 없습니다.')}</div>`:loadingHtml();return}
+  g.innerHTML=(pfDone?'':loadingHtml())+PF_GROUPS.map(x=>{
     if(x.yt)return scHtml(x);
     const L=PF.filter(i=>i.prefix===x.prefix);if(!L.length)return'';
     return `<div class="pfr"><div class="pfrh"><small>${x.label}</small><b>${t(x.title)}</b><em>${L.length}</em><div class="pfa"><button data-d="-1" aria-label="${t('이전')}">‹</button><button data-d="1" aria-label="${t('다음')}">›</button></div></div><div class="pfs" data-c="${x.prefix}">${L.map((it,i)=>`<button class="pfi" data-c="${x.prefix}" data-i="${i}" style="aspect-ratio:${it.w||3}/${it.h||4}" aria-label="${t(x.title)} ${it.num}">${it.kind==='video'?`<video src="${it.s}#t=0.1" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${it.s}" alt="" loading="lazy" decoding="async" draggable="false">`}</button>`).join('')}</div></div>`}).join('');
@@ -632,13 +637,13 @@ async function pfLoad(){
 }
 
 /* ===================== 판매 모델 ===================== */
-Object.assign(EN,{'일러스트':'Illustration','리깅':'Rigging','총액':'Total','판매 모델':'Model for sale','판매 중':'Available','판매 완료':'Sold','등록된 판매 모델이 없습니다.':'No models for sale yet.'});
-Object.assign(JA,{'일러스트':'イラスト','리깅':'リギング','총액':'合計','판매 모델':'販売モデル','판매 중':'販売中','판매 완료':'販売終了','등록된 판매 모델이 없습니다.':'販売中のモデルはまだありません。'});
+Object.assign(EN,{'로딩중이에요':'Loading…','일러스트':'Illustration','리깅':'Rigging','총액':'Total','판매 모델':'Model for sale','판매 중':'Available','판매 완료':'Sold','등록된 판매 모델이 없습니다.':'No models for sale yet.'});
+Object.assign(JA,{'로딩중이에요':'読み込み中です','일러스트':'イラスト','리깅':'リギング','총액':'合計','판매 모델':'販売モデル','판매 중':'販売中','판매 완료':'販売終了','등록된 판매 모델이 없습니다.':'販売中のモデルはまだありません。'});
 const MD=[];
 let mdDone=false;
 function mdR(){
   const g=$('#mdg');
-  if(!MD.length){g.innerHTML=mdDone?`<div class="pfe">${t('등록된 판매 모델이 없습니다.')}</div>`:'';return}
+  if(!MD.length){g.innerHTML=mdDone?`<div class="pfe">${t('등록된 판매 모델이 없습니다.')}</div>`:loadingHtml();return}
   g.innerHTML=MD.map((it,i)=>{
     const d=MODEL_INFO[it.num]||{},name=d.name||'MODEL '+String(it.num).padStart(2,'0'),has=d.illust!=null||d.rig!=null;
     const row=(k,v,c='')=>`<div${c}><dt>${t(k)}</dt><dd>${v!=null?fmt(v):'-'}</dd></div>`;
