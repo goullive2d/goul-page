@@ -395,6 +395,8 @@ section{margin-top:64px}
 <section id="model"><div class="hd"><h2><sup>02</sup><bdi data-en="Models for Sale" data-ja="販売モデル">판매 모델</bdi></h2><span>MODELS</span></div>
 <div class="md" id="mdg"></div></section>
 
+<section id="l2d"><div class="hd"><h2><bdi data-en="Try Live2D" data-ja="Live2D体験">라이브2D 체험</bdi></h2><span>INTERACTIVE</span></div>
+<div id="l2box"><button type="button" id="l2go"><bdi data-en="Start" data-ja="体験する">체험하기</bdi></button></div><div id="l2ex"></div></section>
 <section id="port"><div class="hd" data-n="1"><h2><sup>03</sup><bdi data-en="Portfolio" data-ja="ポートフォリオ">포트폴리오</bdi></h2><span>PORTFOLIO</span></div>
 <div class="pf" id="pfg"></div></section>
 
@@ -793,6 +795,54 @@ setLang(LANG,false);
 fit();
 pfLoad();
 mdLoad();
+</script>
+<style>#l2box{position:relative;height:min(640px,120vw);border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+#l2box canvas{position:absolute;inset:0;width:100%;height:100%}#l2go,#l2ex button{padding:10px 20px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700}
+#l2ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#l2ex button{background:var(--soft);color:var(--ink)}#l2ex button.on{background:var(--ink);color:#fff}</style>
+<script>
+(()=>{
+const DIR='assets/live2d/',box=document.getElementById('l2box'),ex=document.getElementById('l2ex');
+// 표정 버튼: [버튼 이름, 바꿀 파라미터]
+const EXPR=[["하트",[{"Id":"Param7","Value":1.0,"Blend":"Add"},{"Id":"Param8","Value":0.19603775441646576,"Blend":"Add"}]],["부끄러움",[{"Id":"Param8","Value":1.0,"Blend":"Add"}]],["슬픔",[{"Id":"ParamMouthForm","Value":-1.0,"Blend":"Add"},{"Id":"tear","Value":1.0,"Blend":"Add"},{"Id":"tear2","Value":0.5020493268966675,"Blend":"Add"}]],["정색",[{"Id":"tear8","Value":1.0,"Blend":"Add"}]],["볼빵빵",[{"Id":"tear3","Value":1,"Blend":"Add"}]],["눈웃음",[{"Id":"tear4","Value":1,"Blend":"Add"}]]],on=new Map();
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
+async function start(){
+  box.innerHTML='<div class="pfl" role="status">'+t('로딩중이에요')+'</div>';
+  let app;
+  try{
+    await load('https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js');
+    await load('https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js');
+    await load('https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js');
+    app=new PIXI.Application({backgroundAlpha:0,antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2),width:box.clientWidth,height:box.clientHeight});
+    const model=await PIXI.live2d.Live2DModel.from(DIR+'alice.model3.json',{autoInteract:false});
+    app.stage.addChild(model);
+    const W=model.width,H=model.height;
+    const fit=()=>{const w=box.clientWidth,h=box.clientHeight;app.renderer.resize(w,h);model.scale.set(Math.min(w/W,h/H));model.anchor.set(.5,.5);model.position.set(w/2,h/2)};
+    fit();new ResizeObserver(fit).observe(box);
+    const im=model.internalModel,core=im.coreModel;
+    im.on('beforeModelUpdate',()=>{
+      const p=performance.now()%4000,open=p<200?Math.abs(p-100)/100:1;
+      for(const id of ['ParamEyeLOpen','ParamEyeROpen'])core.multiplyParameterValueById(id,open);
+      for(const list of on.values())for(const q of list){
+        const f=q.Blend==='Multiply'?'multiplyParameterValueById':q.Blend==='Overwrite'?'setParameterValueById':'addParameterValueById';
+        core[f](q.Id,q.Value);
+      }
+    });
+    const look=e=>{const r=box.getBoundingClientRect();model.focus(e.clientX-r.left,e.clientY-r.top)};
+    addEventListener('pointermove',look,{passive:true});box.addEventListener('pointerdown',look);
+    box.innerHTML='';box.appendChild(app.view);
+    ex.innerHTML='';on.clear();
+    for(const [label,list] of EXPR){
+      const b=document.createElement('button');b.type='button';b.textContent=t(label);
+      b.onclick=()=>{on.has(label)?on.delete(label):on.set(label,list);b.classList.toggle('on',on.has(label))};ex.appendChild(b);
+    }
+  }catch(e){
+    console.error(e);if(app)app.destroy(true);
+    box.innerHTML='<button type="button" id="l2go">'+t('다시 시도')+'</button>';box.firstChild.onclick=start;
+  }
+}
+document.getElementById('l2go').onclick=start;
+Object.assign(EN,{'다시 시도':'Retry','하트':'Heart','부끄러움':'Blush','슬픔':'Sad','정색':'Serious','볼빵빵':'Puffed cheeks','눈웃음':'Smiling eyes'});Object.assign(JA,{'다시 시도':'再試行','하트':'ハート','부끄러움':'照れ','슬픔':'悲しい','정색':'真顔','볼빵빵':'ふくれっ面','눈웃음':'にっこり'});
+})();
 </script>
 </body>
 </html>
