@@ -9,7 +9,7 @@
 <title>GOUL – 일러스트 X 리깅</title>
 <script>
 /* =====================================================================
-   ★★★  여기만 수정하세요  ★★★   (슬롯 · 가격 설정)
+   ★★★  여기만 수정하세요  ★★★   (슬롯 · 가격 · 유튜브 설정)
    - 이 블록 밖의 코드는 건드리지 않아도 됩니다.
    - 따옴표(' ')와 쉼표(,)는 지우지 않게 주의해 주세요.
    ===================================================================== */
@@ -75,6 +75,16 @@ const OPTIONS=[
 const adminOpts=[
   { n:'데뷔 이후 비공개',       d:'데뷔 후 6개월 기준', p:100_000, tg:1 },   // ※ 08번 섹션 안내문에도 '100,000원'이 글자로 적혀 있어요
   { n:'빠른 마감 (별도 협의)',  d:'',                   p:0,       l:'별도 협의' },
+];
+
+/* ───────── 6) 포트폴리오 유튜브 영상 (Live2D 쇼케이스) ─────────
+   한 줄에 링크 하나: '링크',
+   - 일반 영상, youtu.be 단축 링크, 쇼츠(shorts) 모두 가능해요.
+   - 아래쪽에 추가한 영상일수록 화면에서는 앞(왼쪽)에 나와요.
+   - 줄 앞에 // 를 붙이면 그 영상은 숨겨져요. */
+const SHOWCASE=[
+  'https://youtu.be/ULs6-krI2so', 'https://youtu.be/0tQjzZvMUQY?si=466KF81QaPJDmkFl'
+  // 'https://www.youtube.com/shorts/XXXXXXXXXXX',
 ];
 
 /* ===================== 아래는 자동 변환 (수정 X) ===================== */
@@ -557,14 +567,7 @@ function pfMedia(item,lightbox=false){
     : `<img src="${item.s}" alt="${t(item.title)}">`;
 }
 let PV=[],pfMoved=false,pfDrag=null;
-/* ============================================================
-   Live2D 쇼케이스 (유튜브)  ─  영상 추가는 아래 목록에 URL만 한 줄씩!
-   일반 영상, youtu.be 단축 링크, 쇼츠(shorts) 링크 모두 가능해요.
-   ============================================================ */
-const SHOWCASE=[
-  'https://youtu.be/ULs6-krI2so',
-  // 'https://www.youtube.com/shorts/XXXXXXXXXXX',
-];
+/* 유튜브 영상 목록(SHOWCASE)은 파일 맨 위에서 수정 */
 function ytParse(u){
   const m=String(u).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);
   return m?{id:m[1],short:/\/shorts\//.test(u)}:null;
