@@ -416,14 +416,99 @@ section{margin-top:64px}
 /* 첫 화면 글·버튼 중앙정렬 */
 .hi{text-align:center}.btns{justify-content:center}
 @media (min-width:901px){.cw{justify-self:center}}
+/* 첫 화면: 텍스트 → 이미지, 한 줄 가운데 정렬 */
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;align-content:start;justify-items:center;row-gap:24px}
+.hero .hi{grid-column:1;grid-row:1;align-self:auto;padding:0}
+.hero .cw{margin-bottom:40px;grid-column:1;grid-row:2;width:100%;max-width:360px;justify-self:center;align-self:auto}
+.hero .btns{grid-column:1;grid-row:3;justify-self:stretch;justify-content:center;margin:0;padding:0 0 40px}
+html[lang="en"] body{overflow-wrap:break-word}html[lang="en"] :is(h2,h3,p,li,span){text-wrap:pretty}
+html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-phrase}
+#fx b{display:block;margin-top:4px;font-size:18px;color:#8fa9ff}#fx span{display:block;font-size:11px;color:#9aa1b2}#fx a{color:inherit}
+/* 신청자 확인: 카드 우측 상단 */
+.st em{position:absolute;top:14px;right:0;padding:1px 8px;border-radius:99px;background:var(--blue-l);font-weight:700;line-height:18px;white-space:nowrap}
+#age{width:100%;height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff}#age:focus{border-color:var(--blue)}
+/* 가격안내 간결하게 */
+.cards{margin-bottom:12px}.pc{min-height:0}.pc .tag,.pc small{display:none}
+.pinfo{list-style:none;margin:0 0 28px;padding:14px 0 0;border-top:1px solid var(--line);font-size:13px;line-height:1.7;word-break:keep-all}.pinfo li+li{margin-top:8px;color:var(--sub)}
+/* 가격안내 디자인 */
+#price .evb{display:inline-block;margin:0 0 14px;padding:6px 16px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:12px}
+#price .evb em{color:#9db5ff;font-style:normal;font-weight:700}
+#price .cards{gap:12px;margin-bottom:28px}
+#price .pc{padding:24px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+#price .pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,22,28,.08)}
+#price .pc b{display:block;font-size:13px;color:var(--sub)}
+#price .pc strong{display:block;margin-top:18px;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--ink)}
+#price .pc strong s{display:block;margin-bottom:2px;font-size:13px;font-weight:500;color:#a3a9b5}
+#price .pc strong s::after{content:"30%";display:inline-block;margin-left:8px;color:var(--blue);font-weight:700;text-decoration:none}
+#price .pc.on{border-color:transparent;background:linear-gradient(135deg,#2762ff,#5b8bff);box-shadow:0 12px 28px rgba(39,98,255,.28)}
+#price .pc.on :is(b,strong){color:#fff}
+#price .pc.on s,#price .pc.on s::after{color:#dbe5ff}
+#price .pc.on::after{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 4px var(--blue)}
+#price .pinfo{padding:16px 20px;border:0;border-radius:14px;background:var(--soft);font-size:12px}
+#price .opts{padding:22px 22px 8px;border:1px solid var(--line);border-radius:18px}
+#price .quote{border-radius:18px}
+/* 선택한 요금제 포함 항목 */
+#incl{grid-column:1/-1;padding:18px 14px 12px;border-radius:18px;background:var(--blue-l);text-align:center}
+#incl ul{display:flex;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
+#incl li{flex:1;max-width:110px;font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.08s)}
+#incl svg{display:block;width:56px;height:56px;margin:0 auto 8px;padding:12px;border-radius:50%;background:#fff;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+#incl p{margin:14px 0 0;font-size:11px;color:var(--sub)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.6)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#incl li,#incl svg{animation:none}}
+/* 말풍선 */
+/* 요금제를 바꿀 때만 움직여요 */
+#incl:not(.play),#incl:not(.play) *{animation:none!important}#incl svg{animation:none}
+#incl{position:relative;margin-top:4px;border:1px solid #d5e0ff;border-radius:28px;background:var(--blue-l);transform-origin:var(--x,50%) top;animation:bubble .4s cubic-bezier(.2,1.5,.4,1) both}
+#incl::before{content:"";position:absolute;left:var(--x,50%);top:-10px;width:18px;height:18px;margin-left:-9px;background:var(--blue-l);border:solid #d5e0ff;border-width:1px 0 0 1px;border-radius:4px 0 0 0;transform:rotate(45deg)}
+@keyframes bubble{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){#incl{animation:none}}
+/* 작업 과정 그림: 카드를 누르면 나타나요 */
+.st .pic{display:none;height:104px;margin-top:8px;border-radius:14px;background:var(--blue-l)}
+.st.on .pic{display:block}
+.st .pic svg{display:block;width:100%;height:100%;padding:4px}
+.pic .w{fill:#fff;stroke:#1f2747;stroke-width:2;stroke-linejoin:round}.pic .b{fill:#2762ff}.pic .s{fill:#ffe3d3;stroke:#1f2747;stroke-width:2}.pic .y{fill:#ffd45c;stroke:#1f2747;stroke-width:2}
+.pic .l{fill:none;stroke:#1f2747;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic .c{fill:none;stroke:#2762ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pic .d{stroke-dasharray:1}.pic [class*="a-"]{transform-box:fill-box;transform-origin:center}
+.pic .a-left{transform:translate(-22px,3px) rotate(-12deg)}.pic .a-right{transform:translate(22px,3px) rotate(12deg)}
+@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes write{50%{transform:translate(14px,6px)}}
+@keyframes drop{0%{transform:translateY(-18px);opacity:0}45%,80%{transform:none;opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes left{0%,100%{transform:none}40%,80%{transform:translate(-22px,3px) rotate(-12deg)}}
+@keyframes right{0%,100%{transform:none}40%,80%{transform:translate(22px,3px) rotate(12deg)}}
+@keyframes stamp{0%,20%{transform:scale(2);opacity:0}40%,100%{transform:none;opacity:1}}
+@keyframes paint{0%{transform:scaleY(0)}60%,100%{transform:none}}
+@keyframes up{40%,80%{transform:translateY(-10px)}}
+@keyframes down{40%,80%{transform:translateY(10px)}}
+.pic .c.rig{stroke-width:2}
+@keyframes sway{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes blinkeye{45%,55%{transform:scaleY(.1)}}
+.st.on .pic .a-draw{animation:draw 2s ease infinite}.st.on .pic .a-write{animation:write 1s ease-in-out infinite}.st.on .pic .a-drop{animation:drop 1.8s ease infinite}.st.on .pic .a-left{animation:left 2s ease infinite}.st.on .pic .a-right{animation:right 2s ease infinite}.st.on .pic .a-stamp{animation:stamp 1.8s ease infinite}.st.on .pic .a-paint{transform-origin:bottom;animation:paint 2s ease infinite}.st.on .pic .a-up{animation:up 2s ease infinite}.st.on .pic .a-down{animation:down 2s ease infinite}.st.on .pic .a-blink{animation:blinkeye 1.6s ease infinite}.st.on .pic .a-sway{animation:sway 2s ease-in-out infinite}
+@media (hover:hover){.st{min-height:210px}}
+@media (prefers-reduced-motion:reduce){.pic *{animation:none!important}}
+/* 버튼을 누를 때만 쏙 */
+.pick button,#copy,.lang button,.opt button{transition:transform .12s}
+:is(.pick,.lang) button:active,.opt button:active,#copy:active{transform:scale(.92)}
+/* 포트폴리오: 대표 영상 + 썸네일, 갤러리 */
+#sc{margin-bottom:40px}
+#scv{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0d0f14;box-shadow:0 20px 44px rgba(20,22,28,.18)}
+#scv iframe,#scv button,#scv img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+#sct{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:3px}
+#sct button{flex:0 0 160px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;opacity:.5;transition:opacity .2s}
+#sct button.on{opacity:1;outline:2px solid var(--blue)}#sct img{width:100%;height:100%;object-fit:cover;display:block}
+#sct .pfpl,#sct button:only-child{display:none}
+#pfg .pfs{display:block;columns:3;column-gap:12px;overflow:visible;cursor:auto}
+#pfg .pfs .pfi{display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden}
+#pfg .pfs :is(img,video){width:100%;height:100%;object-fit:cover;display:block}
+#pfg .pfa{display:none}
+@media (max-width:900px){#pfg .pfs{columns:2}#scv{border-radius:14px}#sct button{flex-basis:120px}}
 </style>
 </head>
 <body>
 <div id="page">
 <header class="hero">
 <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ko" class="on">한국어</button><button type="button" data-l="en">EN</button><button type="button" data-l="ja">日本語</button></div>
-<div class="hi"><p data-en="Hello," data-ja="こんにちは、">안녕하세요,</p><p data-en="I&#39;m <mark>Goul</mark>. I handle <b>character design, illustration and rigging</b>." data-ja="<b>キャラデザ・イラスト・リギング</b>まで手がける<br><mark>Goulです</mark>"><b>캐릭터 디자인, 일러스트, 리깅</b>까지<br>전부 작업하는 <mark>구울입니다</mark></p><small>ILLUSTRATOR X RIGGER</small></div>
-<div class="btns"><button class="b1" onclick="goH(4)" data-en="Apply" data-ja="申し込む">신청하기</button><button class="b2" onclick="goH(1)" data-en="Portfolio" data-ja="ポートフォリオ">포트폴리오</button></div>
+<div class="hi"><p data-en="Hello," data-ja="こんにちは、">안녕하세요,</p><p data-en="I&#39;m <mark>Goul</mark>.<br>I handle <b>character design,<br>illustration and rigging</b>." data-ja="<b>キャラデザ・イラスト・リギング</b>まで<br>すべて手がける<br><mark>Goulです</mark>"><b>캐릭터 디자인, 일러스트, 리깅</b>까지<br>전부 작업하는 <mark>구울입니다</mark></p><small>ILLUSTRATOR X RIGGER</small></div>
 <div class="cw" aria-hidden="true"><img class="char" alt="" width="645" height="640" decoding="async" src="assets/hero.webp"></div>
 </header>
 <div class="trio"><p data-en="All three in one place, no need to find separate artists." data-ja="3つすべて一人で対応。別々に依頼先を探す必要はありません。">작가를 따로 구할 필요 없이, 세 가지를 한 곳에서 맡길 수 있어요.</p><ol><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g fill="none" stroke="#5b6480" stroke-width="2" stroke-linecap="round"><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58zM50 108C42 45 70 28 100 28s58 17 50 80M62 86q30-8 46-34 8 26 30 34M82 136v11l-24 18v20M118 136v11l24 18v20M80 91q6-6 12 0M108 91q6-6 12 0M93 113q7 5 14 0"/><path d="M100 36v112M66 94h68" stroke-dasharray="3 5" opacity=".5"/></g><path d="M150 150l28-40 10 7-28 40-13 7z" fill="#2762ff"/><g fill="#5b7cff"><circle cx="22" cy="40" r="9"/><circle cx="22" cy="65" r="9" fill="#ffe3d3"/><circle cx="22" cy="90" r="9" fill="#1f2a55"/></g></svg></figure><b data-en="Character design" data-ja="キャラクターデザイン">캐릭터 디자인</b><span data-en="Start from just the mood you want" data-ja="イメージだけでも一から一緒に作ります">원하는 느낌만 있어도 처음부터 함께 잡아요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><path d="M30 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM170 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#2762ff"/></svg></figure><b data-en="Illustration" data-ja="イラスト">일러스트</b><span data-en="The approved design, fully painted" data-ja="決まったデザインを仕上げます">확정한 디자인을 완성도 있게 그려요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><style>.sw{animation:sw 3s ease-in-out infinite;transform-origin:100px 150px}@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><g class="sw"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><g stroke="#2762ff" fill="none" opacity=".8"><path d="M64 70L100 44l36 26-8 44-28 24-28-24zM64 70l36 24 36-24M72 114l28-20 28 20M100 44v94"/></g><g fill="#fff" stroke="#2762ff" stroke-width="2"><circle cx="64" cy="70" r="3"/><circle cx="100" cy="44" r="3"/><circle cx="136" cy="70" r="3"/><circle cx="128" cy="114" r="3"/><circle cx="100" cy="138" r="3"/><circle cx="72" cy="114" r="3"/><circle cx="100" cy="94" r="3"/></g></g></svg></figure><b data-en="Rigging" data-ja="リギング">리깅</b><span data-en="A moving Live2D model" data-ja="Live2Dで動くモデルにします">Live2D로 움직이는 모델까지 만들어요</span></li></ol></div>
@@ -442,7 +527,7 @@ section{margin-top:64px}
 <section id="l2d" hidden><div class="hd"><h2><bdi data-en="Try Live2D" data-ja="Live2D体験">라이브2D 체험</bdi></h2><span>INTERACTIVE</span></div>
 <div id="l2tabs"></div><div id="l2box"></div><div id="l2ex"></div></section>
 <section id="port"><div class="hd" data-n="1"><h2><sup>03</sup><bdi data-en="Portfolio" data-ja="ポートフォリオ">포트폴리오</bdi></h2><span>PORTFOLIO</span></div>
-<div class="pf" id="pfg"></div></section>
+<div id="sc" hidden><div id="scv"></div><div id="sct"></div></div><div class="pf" id="pfg"></div></section>
 
 <section><div class="hd" data-n="2"><h2><sup>04</sup><bdi data-en="Workflow" data-ja="作業の流れ">작업과정</bdi></h2><span>WORKFLOW</span></div>
 <div class="tabs" id="tabs"><button class="on" data-en="Illustration" data-ja="イラスト">일러스트</button><button data-en="Illustration + Rigging" data-ja="イラスト + リギング">일러스트 + 리깅</button></div>
@@ -458,12 +543,12 @@ section{margin-top:64px}
 
 <section id="price"><div class="hd" data-n="4"><h2><sup>06</sup><bdi data-en="Price Guide" data-ja="料金案内">가격안내</bdi></h2><span>PRICE GUIDE</span></div>
 <div class="price"><div>
-<div class="evb"><span data-en="All plans are <em>30% off</em>. Add-on options are excluded from the discount." data-ja="全プラン<em>30%割引</em>を実施中です。追加オプションは割引の対象外です。">요금제 <em>30% 할인</em>을 진행 중입니다. 추가 옵션은 할인 대상에서 제외됩니다.</span></div>
-<p class="notice" style="margin:0 0 16px" data-en="Prices are for <b class='bl'>non-commercial use</b>. For commercial use (merchandise production &amp; sales, etc.), a <b class='bl'>copyright purchase</b> is available. Please <b class='bl'>inquire separately</b>." data-ja="表示金額は<b class='bl'>非商用</b>基準です。商用利用（グッズの制作・販売など）をご希望の場合は<b class='bl'>著作権の買取</b>が可能ですので、<b class='bl'>別途お問い合わせ</b>ください。">표시된 금액은 <b class="bl">비상업용</b> 기준입니다. 상업적 이용(굿즈 제작·판매 등)을 원하시면 <b class="bl">저작권 구매</b>가 가능하며, <b class="bl">별도로 문의</b>해 주세요.</p>
+<div class="evb"><span data-en="<em>30% off</em> all plans · add-ons excluded" data-ja="全プラン<em>30%OFF</em>・追加オプションは対象外">전 요금제 <em>30% 할인</em> · 추가 옵션 제외</span></div>
 <div class="cards" id="cards"></div>
+<div id="incl" aria-live="polite"></div>
 <div class="opts"><div class="oh"><h4 data-en="Add-on Options" data-ja="追加オプション">추가 옵션</h4><span>ADD OPTION</span></div><p class="od" id="od"></p><div id="opts"></div></div>
 
-<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form"><label data-en="Apparent gender" data-ja="見た目の性別">성별 느낌</label><div class="pick" data-k="성별" data-m="0"><button type="button" data-v="여성" aria-pressed="false"><span data-en="Female" data-ja="女性">여성</span></button><button type="button" data-v="남성" aria-pressed="false"><span data-en="Male" data-ja="男性">남성</span></button><button type="button" data-v="중성" aria-pressed="false"><span data-en="Androgynous" data-ja="中性">중성</span></button><button type="button" data-v="인외" aria-pressed="false"><span data-en="Non-human" data-ja="人外">인외</span></button></div><label data-en="Apparent age range" data-ja="外見上の年齢層">외관적 나이대</label><div class="pick" data-k="외관 나이대" data-m="0"><button type="button" data-v="아동" aria-pressed="false"><span data-en="Child" data-ja="子ども">아동</span></button><button type="button" data-v="10대" aria-pressed="false"><span data-en="Teens" data-ja="10代">10대</span></button><button type="button" data-v="20대" aria-pressed="false"><span data-en="20s" data-ja="20代">20대</span></button><button type="button" data-v="30대" aria-pressed="false"><span data-en="30s" data-ja="30代">30대</span></button><button type="button" data-v="40대 이상" aria-pressed="false"><span data-en="40+" data-ja="40代以上">40대 이상</span></button></div><label for="mood" data-en="Mood" data-ja="雰囲気">분위기</label><input type="text" id="mood" placeholder="ex. 몽환적이고 청량한, 나른한 고양이 느낌" data-ph-en="ex. dreamy and fresh, like a sleepy cat" data-ph-ja="ex. 幻想的で爽やか、気だるげな猫のような感じ"><label data-en="1. Streamer nickname / Platform / Planned debut date" data-ja="1. 配信用ニックネーム / プラットフォーム / デビュー予定時期">1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기</label>
+<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form"><label data-en="Apparent gender" data-ja="見た目の性別">성별 느낌</label><div class="pick" data-k="성별" data-m="0"><button type="button" data-v="여성" aria-pressed="false"><span data-en="Female" data-ja="女性">여성</span></button><button type="button" data-v="남성" aria-pressed="false"><span data-en="Male" data-ja="男性">남성</span></button><button type="button" data-v="중성" aria-pressed="false"><span data-en="Androgynous" data-ja="中性">중성</span></button><button type="button" data-v="인외" aria-pressed="false"><span data-en="Non-human" data-ja="人外">인외</span></button></div><label data-en="Apparent age range" data-ja="外見上の年齢層">외관적 나이대</label><div class="pick" data-k="외관 나이대" data-m="0"><button type="button" data-v="아동" aria-pressed="false"><span data-en="Child" data-ja="子ども">아동</span></button><button type="button" data-v="10대" aria-pressed="false"><span data-en="Teens" data-ja="10代">10대</span></button><button type="button" data-v="20대" aria-pressed="false"><span data-en="20s" data-ja="20代">20대</span></button><button type="button" data-v="30대" aria-pressed="false"><span data-en="30s" data-ja="30代">30대</span></button><button type="button" data-v="40대 이상" aria-pressed="false"><span data-en="40+" data-ja="40代以上">40대 이상</span></button></div><input type="text" id="age" aria-label="외관적 나이대 직접 입력" placeholder="직접 입력 (ex. 20대 중반)" data-ph-en="Or type it (e.g. mid-20s)" data-ph-ja="直接入力（例：20代半ば）"><label for="mood" data-en="Mood" data-ja="雰囲気">분위기</label><div class="pick" data-k="분위기 키워드" data-m="1" style="margin-bottom:8px"><button type="button" data-v="청량" aria-pressed="false"><span data-en="Fresh" data-ja="爽やか">청량</span></button><button type="button" data-v="몽환" aria-pressed="false"><span data-en="Dreamy" data-ja="幻想的">몽환</span></button><button type="button" data-v="귀여움" aria-pressed="false"><span data-en="Cute" data-ja="かわいい">귀여움</span></button><button type="button" data-v="시크" aria-pressed="false"><span data-en="Chic" data-ja="クール">시크</span></button><button type="button" data-v="우아함" aria-pressed="false"><span data-en="Elegant" data-ja="上品">우아함</span></button><button type="button" data-v="발랄함" aria-pressed="false"><span data-en="Lively" data-ja="元気">발랄함</span></button><button type="button" data-v="나른함" aria-pressed="false"><span data-en="Languid" data-ja="気だるげ">나른함</span></button><button type="button" data-v="다크" aria-pressed="false"><span data-en="Dark" data-ja="ダーク">다크</span></button><button type="button" class="kwx" data-v="따뜻함" aria-pressed="false" hidden><span data-en="Warm" data-ja="温かい">따뜻함</span></button><button type="button" class="kwx" data-v="포근함" aria-pressed="false" hidden><span data-en="Cozy" data-ja="ほっこり">포근함</span></button><button type="button" class="kwx" data-v="청순" aria-pressed="false" hidden><span data-en="Innocent" data-ja="清楚">청순</span></button><button type="button" class="kwx" data-v="섹시" aria-pressed="false" hidden><span data-en="Sexy" data-ja="セクシー">섹시</span></button><button type="button" class="kwx" data-v="차분함" aria-pressed="false" hidden><span data-en="Calm" data-ja="落ち着き">차분함</span></button><button type="button" class="kwx" data-v="신비로움" aria-pressed="false" hidden><span data-en="Mysterious" data-ja="神秘的">신비로움</span></button><button type="button" class="kwx" data-v="펑키" aria-pressed="false" hidden><span data-en="Punk" data-ja="パンク">펑키</span></button><button type="button" class="kwx" data-v="고딕" aria-pressed="false" hidden><span data-en="Gothic" data-ja="ゴシック">고딕</span></button><button type="button" class="kwx" data-v="레트로" aria-pressed="false" hidden><span data-en="Retro" data-ja="レトロ">레트로</span></button><button type="button" class="kwx" data-v="사이버" aria-pressed="false" hidden><span data-en="Cyber" data-ja="サイバー">사이버</span></button><button type="button" class="kwx" data-v="동양풍" aria-pressed="false" hidden><span data-en="East Asian" data-ja="和風・東洋風">동양풍</span></button><button type="button" class="kwx" data-v="판타지" aria-pressed="false" hidden><span data-en="Fantasy" data-ja="ファンタジー">판타지</span></button><button type="button" class="kwx" data-v="화려함" aria-pressed="false" hidden><span data-en="Glamorous" data-ja="華やか">화려함</span></button><button type="button" class="kwx" data-v="단정함" aria-pressed="false" hidden><span data-en="Neat" data-ja="端正">단정함</span></button><button type="button" class="kwx" data-v="도도함" aria-pressed="false" hidden><span data-en="Haughty" data-ja="高飛車">도도함</span></button><button type="button" class="kwx" data-v="장난스러움" aria-pressed="false" hidden><span data-en="Playful" data-ja="いたずらっぽい">장난스러움</span></button><button type="button" class="kwx" data-v="활발함" aria-pressed="false" hidden><span data-en="Energetic" data-ja="活発">활발함</span></button><button type="button" class="kwx" data-v="수줍음" aria-pressed="false" hidden><span data-en="Shy" data-ja="恥じらい">수줍음</span></button><button type="button" class="kwx" data-v="다정함" aria-pressed="false" hidden><span data-en="Gentle" data-ja="優しい">다정함</span></button><button type="button" class="kwx" data-v="카리스마" aria-pressed="false" hidden><span data-en="Charismatic" data-ja="カリスマ">카리스마</span></button><button type="button" class="kwx" data-v="성숙함" aria-pressed="false" hidden><span data-en="Mature" data-ja="大人っぽい">성숙함</span></button><button type="button" class="kwx" data-v="순수함" aria-pressed="false" hidden><span data-en="Pure" data-ja="純粋">순수함</span></button><button type="button" class="kwx" data-v="퇴폐미" aria-pressed="false" hidden><span data-en="Decadent" data-ja="退廃的">퇴폐미</span></button><button type="button" class="kwx" data-v="병약함" aria-pressed="false" hidden><span data-en="Frail" data-ja="病弱">병약함</span></button><button type="button" class="kwx" data-v="음침함" aria-pressed="false" hidden><span data-en="Gloomy" data-ja="陰気">음침함</span></button><button type="button" class="kwx" data-v="중성미" aria-pressed="false" hidden><span data-en="Androgynous" data-ja="中性的">중성미</span></button><button type="button" class="kwx" data-v="스트릿" aria-pressed="false" hidden><span data-en="Street" data-ja="ストリート">스트릿</span></button><button type="button" class="kwx" data-v="Y2K" aria-pressed="false" hidden><span data-en="Y2K" data-ja="Y2K">Y2K</span></button><button type="button" class="kwx" data-v="스팀펑크" aria-pressed="false" hidden><span data-en="Steampunk" data-ja="スチームパンク">스팀펑크</span></button><button type="button" class="kwx" data-v="로맨틱" aria-pressed="false" hidden><span data-en="Romantic" data-ja="ロマンチック">로맨틱</span></button><button type="button" class="kwx" data-v="빈티지" aria-pressed="false" hidden><span data-en="Vintage" data-ja="ヴィンテージ">빈티지</span></button><button type="button" class="kwx" data-v="서양풍" aria-pressed="false" hidden><span data-en="Western" data-ja="洋風">서양풍</span></button><button type="button" class="kwx" data-v="SF" aria-pressed="false" hidden><span data-en="Sci-fi" data-ja="SF">SF</span></button><button type="button" class="kwx" data-v="동화풍" aria-pressed="false" hidden><span data-en="Fairytale" data-ja="童話風">동화풍</span></button><button type="button" class="kwx" data-v="천사" aria-pressed="false" hidden><span data-en="Angelic" data-ja="天使">천사</span></button><button type="button" class="kwx" data-v="악마" aria-pressed="false" hidden><span data-en="Devilish" data-ja="悪魔">악마</span></button><button type="button" class="kwx" data-v="동물 느낌" aria-pressed="false" hidden><span data-en="Animal-like" data-ja="動物っぽい">동물 느낌</span></button><button type="button" id="kwmore" aria-label="키워드 더 보기" aria-expanded="false">+</button></div><input type="text" id="mood" placeholder="ex. 몽환적이고 청량한, 나른한 고양이 느낌" data-ph-en="ex. dreamy and fresh, like a sleepy cat" data-ph-ja="ex. 幻想的で爽やか、気だるげな猫のような感じ"><label data-en="1. Streamer nickname / Platform / Planned debut date" data-ja="1. 配信用ニックネーム / プラットフォーム / デビュー予定時期">1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기</label>
 <small data-en="If this is not for streaming, write 'N/A'" data-ja="配信用でなく該当しない場合は「記載なし」とご記入ください">방송용이 아니라서 해당 사항이 없다면 '기재 X'라고 적어 주세요</small><textarea></textarea>
 <label data-en="2. Character traits (body type / personality / RP / streaming style, etc.)" data-ja="2. キャラクターの特徴（体型 / 性格 / RP / 配信スタイルなど）">2. 캐릭터 특징 (체형 / 성격 / RP / 방송 스타일 등)</label>
 <small data-en="Briefly: body type, hair color, must-haves" data-ja="体型、髪色、入れたいものを簡単に">체형, 머리색, 꼭 넣고 싶은 것을 짧게 적어 주세요</small><textarea></textarea>
@@ -482,7 +567,7 @@ section{margin-top:64px}
 <div class="row f"><span data-en="Stream info" data-ja="配信情報">방송 정보</span><b class="v" id="qf0"></b></div>
 <div class="row f"><span data-en="Character traits" data-ja="キャラクターの特徴">캐릭터 특징</span><b class="v" id="qf1"></b></div>
 <div class="row f"><span data-en="Requests" data-ja="ご要望">요청 사항</span><b class="v" id="qf2"></b></div>
-<div class="tot"><small>TOTAL</small><strong id="qs"></strong></div>
+<div class="tot"><small>TOTAL</small><strong id="qs"></strong><div id="fx" hidden><b></b><span></span></div></div>
 <button class="copy" id="copy">양식 복사</button></aside></div></section>
 <div id="more"></div>
 </div>
@@ -582,8 +667,8 @@ const flows=[[...F_A,['파츠 분리 · 추가 제작','파츠를 분리하고 �
 [...F_A,['파츠 분리 · 리깅','Live2D용으로 파츠를 분리하고 리깅을 진행해요.'],['얼굴 작업','표정과 얼굴 움직임을 세팅해요.'],['3차 컨펌','움직임을 확인하고 수정 사항을 알려 주세요.',1],['완성','수정 사항을 반영해 모델을 마무리해요.'],['4차 컨펌','최종 확인 후 마지막 수정 사항을 알려 주세요.',1],F_END]];
 const PHASE={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'마무리'},PHASE_R={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'리깅'};
 let tabIdx=0;
-let stepCur=0;
-function steps(k){if(k!==tabIdx)stepCur=0;tabIdx=k;$('#steps').innerHTML=flows[k].map(([n,d,me],i)=>`<li class="st${i===stepCur?' on':''}"><button type="button" data-i="${i}" aria-pressed="${i===stepCur}"><small>${String(i+1).padStart(2,'0')}</small><b>${t(n)}</b>${me?`<em>${t('신청자 확인')}</em>`:''}<p class="sx">${t(d)}</p></button></li>`).join('')}
+let stepCur=-1;
+function steps(k){if(k!==tabIdx)stepCur=-1;tabIdx=k;$('#steps').innerHTML=flows[k].map(([n,d,me],i)=>`<li class="st${i===stepCur?' on':''}"><button type="button" data-i="${i}" aria-pressed="${i===stepCur}"><small>${String(i+1).padStart(2,'0')}</small><b>${t(n)}</b>${me?`<em>${t('신청자 확인')}</em>`:''}<p class="sx">${t(d)}</p></button></li>`).join('')}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){stepCur=+b.dataset.i;steps(tabIdx);$(`#steps [data-i="${stepCur}"]`).focus()}});
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach((x,i)=>{x.classList.toggle('on',x==b);if(x==b)steps(i)})};
 
@@ -619,7 +704,7 @@ function pfR(){
   g.querySelectorAll('.pfs').forEach(e=>sv[e.dataset.c]=e.scrollLeft);
   if(!PF.length&&!SHOWCASE.length){g.innerHTML=pfDone?`<div class="pfe">${t('등록된 포트폴리오가 없습니다.')}</div>`:loadingHtml();return}
   g.innerHTML=(pfDone?'':loadingHtml())+PF_GROUPS.map(x=>{
-    if(x.yt)return scHtml(x);
+    if(x.yt)return'';
     const L=PF.filter(i=>i.prefix===x.prefix);if(!L.length)return'';
     return `<div class="pfr"><div class="pfrh"><small>${x.label}</small><b>${t(x.title)}</b><em>${L.length}</em><div class="pfa"><button data-d="-1" aria-label="${t('이전')}">‹</button><button data-d="1" aria-label="${t('다음')}">›</button></div></div><div class="pfs" data-c="${x.prefix}">${L.map((it,i)=>`<button class="pfi" data-c="${x.prefix}" data-i="${i}" style="aspect-ratio:${it.w||3}/${it.h||4}" aria-label="${t(x.title)} ${it.num}">${it.kind==='video'?`<video src="${it.s}#t=0.1" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${it.s}" alt="" loading="lazy" decoding="async" draggable="false">`}</button>`).join('')}</div></div>`}).join('');
   g.querySelectorAll('.pfs').forEach(e=>{if(sv[e.dataset.c])e.scrollLeft=sv[e.dataset.c]});
@@ -784,9 +869,10 @@ function rincR(){$('#rinc').innerHTML=RIG_TEXT.map(x=>`<div><b>${t(x.t)}</b><spa
 /* ===================== 신청서 · 복사 ===================== */
 const FQ=['1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기','2. 캐릭터 특징','3. 요청 · 추가 문의 사항'],TA=[...document.querySelectorAll('.form textarea')];
 function upd(){TA.forEach((x,i)=>{const v=((i===1?picks()+' ':'')+x.value).replace(/\s+/g,' ').trim();$('#qf'+i).textContent=v||'-'});}
-function picks(){return [...document.querySelectorAll('.pick')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v);return v.length?g.dataset.k+': '+v.join(', '):''}).concat($('#mood').value.trim()?'분위기: '+$('#mood').value.trim():'').filter(Boolean).join(' / ')}
+function picks(){return [...document.querySelectorAll('.pick')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v);if(g.dataset.k==='외관 나이대'&&$('#age').value.trim())v.push($('#age').value.trim());return v.length?g.dataset.k+': '+v.join(', '):''}).concat($('#mood').value.trim()?'분위기: '+$('#mood').value.trim():'').filter(Boolean).join(' / ')}
 $('#mood').addEventListener('input',()=>upd());
-document.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(g.dataset.m==='0')g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);upd()});
+$('#age').addEventListener('input',()=>{if($('#age').value.trim())document.querySelectorAll('.pick[data-k="외관 나이대"] button').forEach(x=>x.setAttribute('aria-pressed','false'));upd()});
+document.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(g.dataset.m==='0')g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);if(g.dataset.k==='외관 나이대')$('#age').value='';upd()});
 TA.forEach(x=>x.addEventListener('input',upd));upd();
 /* 복사되는 신청서는 작가님이 읽기 쉽도록 항상 한국어 양식으로 만들어집니다 */
 $('#copy').onclick=()=>{const c=calc(),txt='[GOUL 신청서]\n(비상업용 의뢰 기준 · 상업적 이용은 저작권 구매 후 별도 문의)\n\n'+TA.map((x,i)=>FQ[i]+'\n'+(((i===1&&picks()?picks()+'\n':'')+x.value.trim())||'-')).join('\n\n')+`\n\n[예상 견적]\n작업 유형: ${c.pl.n} (${c.pl.s})\n기본 금액: ${won(c.b)}\n할인(30%): -${won(c.dc)}\n\n[추가 옵션]\n${optLines('ko')}\n추가 옵션 합계: ${won(c.a)}\n\nTOTAL: ${won(c.tot)}`;
@@ -919,6 +1005,115 @@ p.querySelectorAll('mark').forEach(m=>m.classList.add('wait'));return out});
 let line=0,i=0,last;
 (function type(){const c=parts[line][i];if(!c){if(++line<parts.length){i=0;setTimeout(type,320)}else setTimeout(()=>last.classList.remove('cur'),2000);return}
 if(last)last.classList.remove('cur');c.classList.add('in','cur');c.closest('mark')?.classList.remove('wait');last=c;i++;setTimeout(type,55)})();
+})();
+</script>
+<script>
+/* 환산 금액: 영어=USD, 일본어=JPY (한국어에서는 숨김) */
+(()=>{
+/* 실시간 환율을 못 불러올 때 쓰는 값 (1원 기준, 2026-12-31 무렵) */
+const rate={USD:0.000753,JPY:0.1216};let date='2026-12-31',live=false;
+const box=document.getElementById('fx'),qs=document.getElementById('qs');
+function draw(){
+  const l=document.documentElement.lang,cur=l==='en'?'USD':l==='ja'?'JPY':null,won=+qs.textContent.replace(/[^0-9]/g,'');
+  box.hidden=!cur;if(!cur)return;
+  box.firstChild.textContent='≈ '+new Intl.NumberFormat(l==='ja'?'ja-JP':'en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(won*rate[cur]);
+  const note=l==='ja'?'参考レート '+date+'。お支払いはウォン(KRW)基準です。':'Reference rate '+date+'. Payment is based on KRW.';
+  box.lastChild.textContent=note;
+  if(live){const a=document.createElement('a');a.href='https://www.exchangerate-api.com';a.target='_blank';a.rel='noopener';a.textContent=' Rates By Exchange Rate API';box.lastChild.append(a)}
+}
+new MutationObserver(draw).observe(qs,{childList:true,characterData:true,subtree:true});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+draw();
+fetch('https://open.er-api.com/v6/latest/KRW').then(r=>r.json()).then(j=>{
+  if(j.result!=='success'||!j.rates.USD||!j.rates.JPY)return;
+  rate.USD=j.rates.USD;rate.JPY=j.rates.JPY;date=new Date(j.time_last_update_unix*1000).toISOString().slice(0,10);live=true;draw();
+}).catch(()=>{});
+})();
+</script>
+<script>
+/* 분위기 키워드 더 보기: 접어도 선택한 키워드는 남아 있어요 */
+(()=>{const b=document.getElementById('kwmore');let open=false;
+b.addEventListener('click',e=>{e.stopPropagation();open=!open;
+document.querySelectorAll('.kwx').forEach(x=>x.hidden=!open&&x.getAttribute('aria-pressed')!=='true');
+b.textContent=open?'−':'+';b.setAttribute('aria-expanded',open)});})();
+</script>
+<script>
+/* 요금제를 누르면 포함 항목이 바뀌어요 */
+(()=>{
+const box=document.getElementById('incl'),cards=document.getElementById('cards');
+const ITEMS=[
+ ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>','캐릭터 디자인','Character design','キャラデザ'],
+ ['<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/>','기본 표정 4종','4 expressions','基本表情4種'],
+ ['<path d="M5 19L12 5l7 14z"/><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>','리깅','Rigging','リギング'],
+ ['<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/>','VBridger','VBridger','VBridger']];
+const NOTE={ko:'비상업용 기준 · 상업적 이용은 저작권 구매 문의',en:'Non-commercial price · ask about copyright purchase for commercial use',ja:'非商用の料金 · 商用利用は著作権の買取をご相談ください'};
+let key='';
+function draw(){
+  const on=cards.querySelector('.pc.on');if(!on)return;
+  const l=document.documentElement.lang,k=NOTE[l]?l:'ko',col={ko:1,en:2,ja:3}[k],rig=plans[+on.dataset.i].t==='일러스트 + 리깅';
+  /* 선택한 카드(PC는 그 줄) 바로 아래에 붙여요 */
+  const i=+on.dataset.i,after=cards.querySelector('.pc[data-i="'+(matchMedia('(max-width:900px)').matches?i:Math.min(i|1,plans.length-1))+'"]');
+  if(after.nextSibling!==box)after.after(box);
+  box.style.setProperty('--x',matchMedia('(max-width:900px)').matches?'50%':i%2?'75%':'25%');
+  const now=on.dataset.i+k;if(now===key)return;key=now;box.classList.add('play');clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove('play'),900);box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  box.innerHTML='<ul>'+ITEMS.slice(0,rig?4:2).map((x,i)=>'<li style="--i:'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[0]+'</svg>'+x[col]+'</li>').join('')+'</ul><p>'+NOTE[k]+'</p>';
+}
+new MutationObserver(draw).observe(cards,{childList:true,subtree:true,attributes:true});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+addEventListener('resize',draw);
+draw();
+})();
+</script>
+<script>
+/* 작업 과정: 단계 이름에 맞는 그림 장면을 붙여요 */
+(()=>{
+const R=(c,x,y,w,h,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||3}"/>`;
+const C=(c,x,y,r)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const P=(c,d)=>`<path class="${c}" d="${d}" pathLength="1"/>`;
+const G=(c,x)=>`<g class="${c}">${x}</g>`;
+const face=P('b','M42 40q0-28 18-28t18 28l-5 6h-26z')+C('s',60,38,14)+P('b','M45 34q4-16 15-16t15 16q-10-1-16-9q-4 7-14 9z')+G('a-blink',C('b',55,39,2)+C('b',65,39,2))+P('l','M56 45q4 3 8 0');
+const SCENE=[
+ [/컨펌/,R('w',22,10,62,60,6)+`<g transform="translate(-7 2) scale(.9)">${face}</g>`+G('a-stamp',C('b',88,56,16)+`<path d="M80 56l6 6l10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`)],
+ [/신청$/,R('w',34,8,48,64,5)+P('c d a-draw','M43 24h30')+P('l d a-draw','M43 36h30M43 46h30M43 56h18')+G('a-write',P('y','M68 52l18-20l8 7l-18 20l-10 3z'))],
+ [/입금|결제/,R('w',26,34,68,38,7)+R('b',26,43,68,8,1)+R('y',35,58,16,7,2)+G('a-drop',C('y',60,20,12)+P('l','M54 16l3 8l3-6l3 6l3-8M53 20h14'))],
+ [/무드보드/,G('a-left',R('w',43,16,34,46)+C('y',60,34,8))+G('a-right',R('w',43,16,34,46)+P('b','M47 52l10-14l7 9l4-5l6 10z'))+R('w',43,14,34,48)+P('b','M60 48c-18-11-7-24 0-14c7-10 18 3 0 14z')],
+ [/러프|스케치/,R('w',24,8,72,64,5)+P('l d a-draw','M60 20c-14 0-18 10-18 20c0 12 8 20 18 20s18-8 18-20c0-10-4-20-18-20M44 32c10 0 14-4 18-9c3 6 8 9 15 10M52 40h3M66 40h3M55 50q5 3 10 0')+G('a-write',P('y','M68 54l18-20l8 7l-18 20l-10 3z'))],
+ [/리깅/,face+P('c rig d a-draw','M60 12L44 40l16 18l16-18L60 12M44 40h32M60 12v46')+C('w',60,12,3)+C('w',44,40,3)+C('w',76,40,3)+C('w',60,58,3)],
+ [/얼굴/,`<g transform="translate(-30 -8) scale(1.5)">${face}</g>`],
+ [/^완성$/,R('w',20,8,80,58,6)+P('l','M60 66v8M44 75h32')+G('a-sway',`<g transform="translate(0 5)">${face}</g>`)+G('a-blink',P('y','M32 18l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z'))+G('a-blink',P('y','M88 36l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z'))],
+ [/파츠/,G('a-up',P('b','M38 34q2-26 22-26t22 26q-14-2-22-13q-8 11-22 13z'))+C('s',60,40,14)+C('b',55,41,2)+C('b',65,41,2)+G('a-down',P('w','M44 68q2-12 16-12t16 12z'))],
+ [/전달/,R('w',38,36,44,34,3)+R('b',56,36,8,34,0)+G('a-up',R('w',34,27,52,11,3)+R('b',56,27,8,11,0)+P('y','M60 27c-18 0-18-18 0 0c18-18 18 0 0 0z'))+G('a-stamp',C('y',24,24,4)+C('y',98,18,5)+C('y',96,52,3))],
+ [/./,R('w',30,8,60,64,6)+G('a-paint',R('b',34,12,52,56,3))+`<g transform="translate(0 2)">${face}</g>`+G('a-write',P('y','M84 30l14-18l7 6l-14 18z')+P('s','M84 30l7 6l-12 9z'))]];
+const ul=document.getElementById('steps');
+function add(){
+  [...ul.children].forEach((li,i)=>{if(li.querySelector('.pic'))return;
+    const d=document.createElement('span');d.className='pic';d.setAttribute('aria-hidden','true');
+    d.innerHTML='<svg viewBox="0 0 120 80">'+SCENE.find(x=>x[0].test(flows[tabIdx][i][0]))[1]+'</svg>';li.querySelector('button').appendChild(d)});
+}
+new MutationObserver(add).observe(ul,{childList:true});add();
+})();
+</script>
+<script>
+/* 마우스: 올린 카드만 선택되고, 벗어나면 모두 닫혀요 */
+(()=>{
+const ul=document.getElementById('steps');
+const pick=n=>{stepCur=n;[...ul.children].forEach((li,i)=>{li.classList.toggle('on',i===n);li.querySelector('button').setAttribute('aria-pressed',i===n)})};
+ul.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const li=e.target.closest('.st');if(li)pick([...ul.children].indexOf(li))});
+ul.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pick(-1)});
+})();
+</script>
+<script>
+/* 대표 영상: 화면에 보이면 소리 없이 재생, 썸네일을 누르면 바뀌어요 */
+(()=>{
+const L=SHOWCASE.map(ytParse).filter(Boolean).reverse(),box=document.getElementById('sc'),v=document.getElementById('scv'),th=document.getElementById('sct');
+if(!L.length)return;box.hidden=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,seen=false;
+const play=()=>{v.innerHTML='<iframe src="https://www.youtube.com/embed/'+L[cur].id+'?autoplay=1&mute=1&loop=1&playlist='+L[cur].id+'&rel=0&playsinline=1" title="Live2D showcase" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
+const poster=()=>{v.innerHTML='<button type="button" aria-label="Play">'+ytThumb(L[cur].id)+'</button>';v.firstChild.onclick=play};
+const mark=()=>[...th.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Live2D '+(i+1));b.innerHTML=ytThumb(x.id);b.onclick=()=>{cur=i;mark();play()};th.appendChild(b)});
+mark();poster();
+if(!calm)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!seen){seen=true;o.disconnect();play()}},{threshold:.5}).observe(v);
 })();
 </script>
 </body>
