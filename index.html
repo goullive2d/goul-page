@@ -383,16 +383,35 @@ section{margin-top:64px}
 .opt b{flex:1 1 60%}
 #applyslot .hd{margin-top:56px!important}
 }
+.trio{padding-top:32px}.trio>p{margin:0 0 14px;font-size:16px;font-weight:700}
+.trio ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio li{padding:24px 22px;border-radius:8px;background:var(--blue-l)}
+.trio li b{display:block;margin-bottom:6px;font-size:22px;line-height:1.3;color:var(--blue);letter-spacing:-.03em}.trio li span{display:block;font-size:13px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.st{cursor:pointer}.st button{display:block;width:100%;text-align:left}
+.st em{display:block;font-style:normal;font-size:11px;color:var(--blue)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+#mood{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff}#mood:focus{border-color:var(--blue)}
+.ref{padding:18px 20px;border-radius:8px;background:var(--blue-l)}.ref b{display:block;font-size:18px;color:var(--blue)}.ref span{font-size:13px}
+.pick button{height:34px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;color:var(--sub)}
+.pick [aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.form summary{margin:16px 0 8px;font-size:12px;color:var(--sub);cursor:pointer}
+@media (max-width:600px){.trio ol{grid-template-columns:1fr;gap:8px}.trio li{padding:18px}}
+.trio figure{position:relative;margin:0 0 14px;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#fff}
+.trio figure svg{display:block;width:100%;height:100%}
+.ref{margin-top:16px}
+@media (max-width:600px){.trio figure{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
 <div id="page">
 <header class="hero">
 <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ko" class="on">한국어</button><button type="button" data-l="en">EN</button><button type="button" data-l="ja">日本語</button></div>
-<div class="hi"><p data-en="Hello," data-ja="こんにちは、">안녕하세요,</p><p data-en='I&#39;m <mark>Goul</mark>, an artist working from <b>illustration</b> to <b>rigging</b>' data-ja="<b>イラスト</b>から<b>リギング</b>まで手がける作家<br class='mbr'><mark>Goulです</mark>"><b>일러스트</b>부터 <b>리깅</b>까지 작업하는 작가 <br class="mbr"><mark>구울입니다</mark></p><small>ILLUSTRATOR X RIGGER</small></div>
+<div class="hi"><p data-en="Hello," data-ja="こんにちは、">안녕하세요,</p><p data-en="I&#39;m <mark>Goul</mark>. I handle <b>character design, illustration and rigging</b>." data-ja="<b>キャラデザ・イラスト・リギング</b>まで手がける<br><mark>Goulです</mark>"><b>캐릭터 디자인, 일러스트, 리깅</b>까지<br>전부 작업하는 <mark>구울입니다</mark></p><small>ILLUSTRATOR X RIGGER</small></div>
 <div class="btns"><button class="b1" onclick="goH(4)" data-en="Apply" data-ja="申し込む">신청하기</button><button class="b2" onclick="goH(1)" data-en="Portfolio" data-ja="ポートフォリオ">포트폴리오</button></div>
 <div class="cw" aria-hidden="true"><img class="char" alt="" width="645" height="640" decoding="async" src="assets/hero.webp"></div>
 </header>
+<div class="trio"><p data-en="All three in one place, no need to find separate artists." data-ja="3つすべて一人で対応。別々に依頼先を探す必要はありません。">작가를 따로 구할 필요 없이, 세 가지를 한 곳에서 맡길 수 있어요.</p><ol><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g fill="none" stroke="#5b6480" stroke-width="2" stroke-linecap="round"><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58zM50 108C42 45 70 28 100 28s58 17 50 80M62 86q30-8 46-34 8 26 30 34M82 136v11l-24 18v20M118 136v11l24 18v20M80 91q6-6 12 0M108 91q6-6 12 0M93 113q7 5 14 0"/><path d="M100 36v112M66 94h68" stroke-dasharray="3 5" opacity=".5"/></g><path d="M150 150l28-40 10 7-28 40-13 7z" fill="#2762ff"/><g fill="#5b7cff"><circle cx="22" cy="40" r="9"/><circle cx="22" cy="65" r="9" fill="#ffe3d3"/><circle cx="22" cy="90" r="9" fill="#1f2a55"/></g></svg></figure><b data-en="Character design" data-ja="キャラクターデザイン">캐릭터 디자인</b><span data-en="Start from just the mood you want" data-ja="イメージだけでも一から一緒に作ります">원하는 느낌만 있어도 처음부터 함께 잡아요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><path d="M30 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM170 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#2762ff"/></svg></figure><b data-en="Illustration" data-ja="イラスト">일러스트</b><span data-en="The approved design, fully painted" data-ja="決まったデザインを仕上げます">확정한 디자인을 완성도 있게 그려요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><style>.sw{animation:sw 3s ease-in-out infinite;transform-origin:100px 150px}@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><g class="sw"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><g stroke="#2762ff" fill="none" opacity=".8"><path d="M64 70L100 44l36 26-8 44-28 24-28-24zM64 70l36 24 36-24M72 114l28-20 28 20M100 44v94"/></g><g fill="#fff" stroke="#2762ff" stroke-width="2"><circle cx="64" cy="70" r="3"/><circle cx="100" cy="44" r="3"/><circle cx="136" cy="70" r="3"/><circle cx="128" cy="114" r="3"/><circle cx="100" cy="138" r="3"/><circle cx="72" cy="114" r="3"/><circle cx="100" cy="94" r="3"/></g></g></svg></figure><b data-en="Rigging" data-ja="リギング">리깅</b><span data-en="A moving Live2D model" data-ja="Live2Dで動くモデルにします">Live2D로 움직이는 모델까지 만들어요</span></li></ol></div>
 
 <section><div class="hd" data-n="0"><h2><sup>01</sup><bdi data-en="Booking Slots" data-ja="予約スロット状況">예약 슬롯 현황</bdi></h2><span>SLOTS</span></div>
 <div class="sl">
@@ -412,7 +431,7 @@ section{margin-top:64px}
 
 <section><div class="hd" data-n="2"><h2><sup>04</sup><bdi data-en="Workflow" data-ja="作業の流れ">작업과정</bdi></h2><span>WORKFLOW</span></div>
 <div class="tabs" id="tabs"><button class="on" data-en="Illustration" data-ja="イラスト">일러스트</button><button data-en="Illustration + Rigging" data-ja="イラスト + リギング">일러스트 + 리깅</button></div>
-<div class="steps" id="steps"></div>
+<ol class="steps" id="steps"></ol>
 <ul class="notes">
 <li data-en="Work is completed within 40 days at most." data-ja="作業は最長40日以内に完了します。">작업은 최대 40일 안에 마무리됩니다.</li>
 <li data-en="If review replies are delayed, the whole schedule may be pushed back by the same amount." data-ja="確認のご返信が遅れた場合、全体のスケジュールもその分遅れることがあります。">컨펌 답변이 늦어지면 전체 일정도 그만큼 뒤로 밀릴 수 있습니다.</li>
@@ -429,15 +448,14 @@ section{margin-top:64px}
 <div class="cards" id="cards"></div>
 <div class="opts"><div class="oh"><h4 data-en="Add-on Options" data-ja="追加オプション">추가 옵션</h4><span>ADD OPTION</span></div><p class="od" id="od"></p><div id="opts"></div></div>
 
-<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form">
-<p class="notice" style="margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)" data-en="※ This form is for <b class='bl'>non-commercial commissions</b> only.<br>For commercial use (merchandise production &amp; sales, etc.), a <b class='bl'>copyright purchase</b> is available. Please <b class='bl'>inquire separately</b> before applying." data-ja="※ このフォームは<b class='bl'>非商用のご依頼</b>が基準です。<br>商用利用（グッズの制作・販売など）をご希望の場合は<b class='bl'>著作権の買取</b>が可能ですので、お申し込み前に<b class='bl'>別途お問い合わせ</b>ください。">※ 이 신청서는 <b class="bl">비상업용 의뢰</b> 기준입니다.<br>상업적 이용(굿즈 제작·판매 등)을 원하시면 <b class="bl">저작권 구매</b>가 가능하며, 신청 전에 <b class="bl">별도로 문의</b>해 주세요.</p>
-<label data-en="1. Streamer nickname / Platform / Planned debut date" data-ja="1. 配信用ニックネーム / プラットフォーム / デビュー予定時期">1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기</label>
+<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form"><label data-en="Apparent gender" data-ja="見た目の性別">성별 느낌</label><div class="pick" data-k="성별" data-m="0"><button type="button" data-v="여성" aria-pressed="false"><span data-en="Female" data-ja="女性">여성</span></button><button type="button" data-v="남성" aria-pressed="false"><span data-en="Male" data-ja="男性">남성</span></button><button type="button" data-v="중성" aria-pressed="false"><span data-en="Androgynous" data-ja="中性">중성</span></button><button type="button" data-v="인외" aria-pressed="false"><span data-en="Non-human" data-ja="人外">인외</span></button></div><label data-en="Apparent age range" data-ja="外見上の年齢層">외관적 나이대</label><div class="pick" data-k="외관 나이대" data-m="0"><button type="button" data-v="아동" aria-pressed="false"><span data-en="Child" data-ja="子ども">아동</span></button><button type="button" data-v="10대" aria-pressed="false"><span data-en="Teens" data-ja="10代">10대</span></button><button type="button" data-v="20대" aria-pressed="false"><span data-en="20s" data-ja="20代">20대</span></button><button type="button" data-v="30대" aria-pressed="false"><span data-en="30s" data-ja="30代">30대</span></button><button type="button" data-v="40대 이상" aria-pressed="false"><span data-en="40+" data-ja="40代以上">40대 이상</span></button></div><label for="mood" data-en="Mood" data-ja="雰囲気">분위기</label><input type="text" id="mood" placeholder="ex. 몽환적이고 청량한, 나른한 고양이 느낌" data-ph-en="ex. dreamy and fresh, like a sleepy cat" data-ph-ja="ex. 幻想的で爽やか、気だるげな猫のような感じ"><label data-en="1. Streamer nickname / Platform / Planned debut date" data-ja="1. 配信用ニックネーム / プラットフォーム / デビュー予定時期">1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기</label>
 <small data-en="If this is not for streaming, write 'N/A'" data-ja="配信用でなく該当しない場合は「記載なし」とご記入ください">방송용이 아니라서 해당 사항이 없다면 '기재 X'라고 적어 주세요</small><textarea></textarea>
-<label data-en="2. Character traits (body type / personality / mood / RP / streaming style, etc.)" data-ja="2. キャラクターの特徴（体型 / 性格 / 雰囲気 / RP / 配信スタイルなど）">2. 캐릭터 특징 (체형 / 성격 / 분위기 / RP / 방송 스타일 등)</label>
-<small data-en="※ Please state the apparent gender and age range.<br>※ Please <b class='bl'>attach reference images</b> when inquiring." data-ja="※ 見た目の性別・年齢層は必ずご記入ください。<br>※ お問い合わせの際は、参考画像を<b class='bl'>必ず添付</b>してください。">※ 겉보기 성별·나이대는 반드시 기재해 주세요.<br>※ 문의하실 때 참고 이미지를 <b class="bl">반드시 첨부</b>해 주세요.</small><textarea style="height:160px"></textarea>
+<label data-en="2. Character traits (body type / personality / RP / streaming style, etc.)" data-ja="2. キャラクターの特徴（体型 / 性格 / RP / 配信スタイルなど）">2. 캐릭터 특징 (체형 / 성격 / RP / 방송 스타일 등)</label>
+<small data-en="Briefly: body type, hair color, must-haves" data-ja="体型、髪色、入れたいものを簡単に">체형, 머리색, 꼭 넣고 싶은 것을 짧게 적어 주세요</small><textarea></textarea>
 <label data-en="3. Requests · additional questions" data-ja="3. ご要望・追加のお問い合わせ">3. 요청 · 추가 문의 사항</label>
 <small data-en="e.g. keep private, extra parts you want to add, etc." data-ja="例）非公開のご希望、追加したいパーツなど">예) 비공개 요청, 추가하고 싶은 파츠 등</small><textarea></textarea>
-<p class="notice" style="margin:14px 0 0;text-align:center" data-en="<b class='bl'>30% discount in progress!</b> (excl. add-ons)<br>Feel free to contact me :D I'll reply as soon as I check!" data-ja="<b class='bl'>30%割引実施中！</b>（追加オプションを除く）<br>お気軽にお問い合わせください :D 確認次第、できるだけ早くご返信します！"><b class="bl">30% 할인 진행 중!</b> (추가 옵션 제외)<br>편하게 문의해 주세요 :D 확인하는 대로 최대한 빨리 답변드릴게요!</p></div></div>
+<div class="ref"><b data-en="Visual references: the more, the better!" data-ja="ビジュアル資料は多いほど助かります！">시각적 레퍼런스는 많을수록 좋아요!</b><span data-en="When you send your inquiry, please attach plenty of images of the style you love. The more there are, the closer the result." data-ja="お問い合わせの際に、好きな雰囲気の画像をたくさん添付してください。多いほど理想に近づきます。">문의 넣으실 때 좋아하는 느낌의 이미지를 최대한 많이 첨부해 주세요. 많을수록 원하는 느낌에 가깝게 나옵니다.</span></div>
+<details><summary data-en="ⓒ Non-commercial terms" data-ja="ⓒ 非商用についての案内">ⓒ 비상업용 기준 안내</summary><p class="notice" style="margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)" data-en="※ This form is for <b class='bl'>non-commercial commissions</b> only.<br>For commercial use (merchandise production &amp; sales, etc.), a <b class='bl'>copyright purchase</b> is available. Please <b class='bl'>inquire separately</b> before applying." data-ja="※ このフォームは<b class='bl'>非商用のご依頼</b>が基準です。<br>商用利用（グッズの制作・販売など）をご希望の場合は<b class='bl'>著作権の買取</b>が可能ですので、お申し込み前に<b class='bl'>別途お問い合わせ</b>ください。">※ 이 신청서는 <b class="bl">비상업용 의뢰</b> 기준입니다.<br>상업적 이용(굿즈 제작·판매 등)을 원하시면 <b class="bl">저작권 구매</b>가 가능하며, 신청 전에 <b class="bl">별도로 문의</b>해 주세요.</p></details></div></div>
 </div>
 
 <aside class="quote"><small>LIVE QUOTE</small><h3 data-en="Estimate" data-ja="お見積り">예상 견적</h3>
@@ -533,22 +551,25 @@ const JA={'캐릭터 일러스트':'キャラクターイラスト','Live2D 리�
 let LANG='ko';
 (function(){const nl=(navigator.language||'ko').toLowerCase(),dflt=nl.startsWith('ko')?'ko':nl.startsWith('ja')?'ja':'en',OK=v=>v==='ko'||v==='en'||v==='ja';
 try{const q=new URLSearchParams(location.search).get('lang'),sv=localStorage.getItem('goul-lang');LANG=OK(q)?q:OK(sv)?sv:dflt}catch(e){LANG=dflt}})();
+Object.assign(EN,{"신청": "Apply", "원하는 느낌을 적고, 추구미 사진을 여러 장 함께 보내 주세요.": "Describe the feel you want and send several reference photos.", "무드보드 전달": "Mood board", "서로 이해한 느낌이 같은지 확인할 수 있도록 무드보드를 만들어 드려요.": "I make a mood board so we can check we picture the same thing.", "무드보드 컨펌": "Mood board approval", "무드보드를 확인해 주세요. 컨펌이 끝나야 러프를 시작해요.": "Review the mood board. Sketching starts after your approval.", "러프 스케치": "Rough sketch", "확정된 무드보드를 바탕으로 캐릭터 디자인과 러프를 잡아요.": "Design and rough sketch based on the approved mood board.", "신청하기": "Apply", "느낌 맞추기": "Align the mood", "그림 작업": "Artwork", "마무리": "Wrap up", "리깅": "Rigging", "신청자 확인": "Your turn"});
+Object.assign(JA,{"신청": "お申し込み", "원하는 느낌을 적고, 추구미 사진을 여러 장 함께 보내 주세요.": "ご希望の雰囲気を書いて、参考写真を何枚か送ってください。", "무드보드 전달": "ムードボード送付", "서로 이해한 느낌이 같은지 확인할 수 있도록 무드보드를 만들어 드려요.": "認識が合っているか確認できるよう、ムードボードを作成します。", "무드보드 컨펌": "ムードボード確認", "무드보드를 확인해 주세요. 컨펌이 끝나야 러프를 시작해요.": "ムードボードをご確認ください。確定後にラフを始めます。", "러프 스케치": "ラフスケッチ", "확정된 무드보드를 바탕으로 캐릭터 디자인과 러프를 잡아요.": "確定したムードボードをもとに、デザインとラフを描きます。", "신청하기": "お申し込み", "느낌 맞추기": "イメージ共有", "그림 작업": "イラスト制作", "마무리": "仕上げ", "리깅": "リギング", "신청자 확인": "ご依頼者様の対応"});
 const tt=(s,L)=>L==='en'&&EN[s]!=null?EN[s]:L==='ja'&&JA[s]!=null?JA[s]:s,t=s=>tt(s,LANG);
-function applyStatic(){document.querySelectorAll('[data-en]').forEach(e=>{if(e._ko==null)e._ko=e.innerHTML;e.innerHTML=LANG==='en'?e.dataset.en:LANG==='ja'?e.dataset.ja:e._ko})}
+function applyStatic(){document.querySelectorAll('[data-ph-en]').forEach(e=>{if(e._ko==null)e._ko=e.placeholder;e.placeholder=LANG==='en'?e.dataset.phEn:LANG==='ja'?e.dataset.phJa:e._ko});document.querySelectorAll('[data-en]').forEach(e=>{if(e._ko==null)e._ko=e.innerHTML;e.innerHTML=LANG==='en'?e.dataset.en:LANG==='ja'?e.dataset.ja:e._ko})}
 
 function fit(){const p=$('#page');if(p)p.style.zoom='1'}
 addEventListener('resize',fit);
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 
 /* ===================== 작업과정 ===================== */
-const flows=[['문의 · 신청','결제','디자인 · 스케치','1차 컨펌','채색 · 완성','2차 컨펌','파츠 분리 · 추가 제작','최종본 전달'],
-['문의 · 신청','결제','디자인 · 스케치','1차 컨펌','채색 · 완성','2차 컨펌','파츠 분리 · 리깅','얼굴 작업','3차 컨펌','완성','4차 컨펌','최종본 전달']];
-const NUM=[[['01','02','03','04','05','06','07','07'],['01','02','03','04','05','06','06','07']],[['01','02','03','04','05','06','07','08','09','10','11','12'],['01','02','03','04','05','06','07','08','09','10','11','12']]];
-const DESC=[['신청 양식과 참고 이미지로 가능 여부와 일정을 안내드려요.','견적과 일정을 확인하신 뒤 결제를 진행해요.','캐릭터 디자인과 러프 스케치를 먼저 잡아요.','스케치를 확인하고 수정 사항을 알려 주세요.','확정된 스케치로 채색과 마무리를 진행해요.','완성본을 확인하고 수정 사항을 알려 주세요.','파츠를 분리하고 기본 표정 등 추가분을 제작해요.','최종 파일을 전달드리고 작업을 마무리해요.'],
-['신청 양식과 참고 이미지로 가능 여부와 일정을 안내드려요.','견적과 일정을 확인하신 뒤 결제를 진행해요.','캐릭터 디자인과 러프 스케치를 먼저 잡아요.','스케치를 확인하고 수정 사항을 알려 주세요.','확정된 스케치로 채색과 마무리를 진행해요.','완성본을 확인하고 수정 사항을 알려 주세요.','Live2D용으로 파츠를 분리하고 리깅을 진행해요.','표정과 얼굴 움직임을 세팅해요.','움직임을 확인하고 수정 사항을 알려 주세요.','수정 사항을 반영해 모델을 마무리해요.','최종 확인 후 마지막 수정 사항을 알려 주세요.','최종 파일을 전달드리고 작업을 마무리해요.']];
+const F_A=[['신청','원하는 느낌을 적고, 추구미 사진을 여러 장 함께 보내 주세요.',1],['결제','견적과 일정을 확인하신 뒤 결제를 진행해요.',1],['무드보드 전달','서로 이해한 느낌이 같은지 확인할 수 있도록 무드보드를 만들어 드려요.'],['무드보드 컨펌','무드보드를 확인해 주세요. 컨펌이 끝나야 러프를 시작해요.',1],['러프 스케치','확정된 무드보드를 바탕으로 캐릭터 디자인과 러프를 잡아요.'],['1차 컨펌','스케치를 확인하고 수정 사항을 알려 주세요.',1],['채색 · 완성','확정된 스케치로 채색과 마무리를 진행해요.'],['2차 컨펌','완성본을 확인하고 수정 사항을 알려 주세요.',1]];
+const F_END=['최종본 전달','최종 파일을 전달드리고 작업을 마무리해요.'];
+const flows=[[...F_A,['파츠 분리 · 추가 제작','파츠를 분리하고 기본 표정 등 추가분을 제작해요.'],F_END],
+[...F_A,['파츠 분리 · 리깅','Live2D용으로 파츠를 분리하고 리깅을 진행해요.'],['얼굴 작업','표정과 얼굴 움직임을 세팅해요.'],['3차 컨펌','움직임을 확인하고 수정 사항을 알려 주세요.',1],['완성','수정 사항을 반영해 모델을 마무리해요.'],['4차 컨펌','최종 확인 후 마지막 수정 사항을 알려 주세요.',1],F_END]];
+const PHASE={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'마무리'},PHASE_R={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'리깅'};
 let tabIdx=0;
-function steps(k){tabIdx=k;const [sm,bg]=NUM[k];$('#steps').innerHTML=flows[k].map((n,i)=>`<div class="st${i==0?' on':''}"><small>${sm[i]}</small><b>${t(n)}</b><p class="sx">${t(DESC[k][i])}</p><i>${bg[i]}</i></div>`).join('')}
-$('#steps').addEventListener('mouseover',e=>{const c=e.target.closest('.st');if(!c)return;[...$('#steps').children].forEach(x=>x.classList.toggle('on',x===c))});
+let stepCur=0;
+function steps(k){if(k!==tabIdx)stepCur=0;tabIdx=k;$('#steps').innerHTML=flows[k].map(([n,d,me],i)=>`<li class="st${i===stepCur?' on':''}"><button type="button" data-i="${i}" aria-pressed="${i===stepCur}"><small>${String(i+1).padStart(2,'0')}</small><b>${t(n)}</b>${me?`<em>${t('신청자 확인')}</em>`:''}<p class="sx">${t(d)}</p></button></li>`).join('')}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){stepCur=+b.dataset.i;steps(tabIdx);$(`#steps [data-i="${stepCur}"]`).focus()}});
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach((x,i)=>{x.classList.toggle('on',x==b);if(x==b)steps(i)})};
 
 /* ===================== 포트폴리오 ===================== */
@@ -747,10 +768,13 @@ function rincR(){$('#rinc').innerHTML=RIG_TEXT.map(x=>`<div><b>${t(x.t)}</b><spa
 
 /* ===================== 신청서 · 복사 ===================== */
 const FQ=['1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기','2. 캐릭터 특징','3. 요청 · 추가 문의 사항'],TA=[...document.querySelectorAll('.form textarea')];
-function upd(){TA.forEach((x,i)=>{const v=x.value.replace(/\s+/g,' ').trim();$('#qf'+i).textContent=v||'-'});}
+function upd(){TA.forEach((x,i)=>{const v=((i===1?picks()+' ':'')+x.value).replace(/\s+/g,' ').trim();$('#qf'+i).textContent=v||'-'});}
+function picks(){return [...document.querySelectorAll('.pick')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v);return v.length?g.dataset.k+': '+v.join(', '):''}).concat($('#mood').value.trim()?'분위기: '+$('#mood').value.trim():'').filter(Boolean).join(' / ')}
+$('#mood').addEventListener('input',()=>upd());
+document.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(g.dataset.m==='0')g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);upd()});
 TA.forEach(x=>x.addEventListener('input',upd));upd();
 /* 복사되는 신청서는 작가님이 읽기 쉽도록 항상 한국어 양식으로 만들어집니다 */
-$('#copy').onclick=()=>{const c=calc(),txt='[GOUL 신청서]\n(비상업용 의뢰 기준 · 상업적 이용은 저작권 구매 후 별도 문의)\n\n'+TA.map((x,i)=>FQ[i]+'\n'+(x.value.trim()||'-')).join('\n\n')+`\n\n[예상 견적]\n작업 유형: ${c.pl.n} (${c.pl.s})\n기본 금액: ${won(c.b)}\n할인(30%): -${won(c.dc)}\n\n[추가 옵션]\n${optLines('ko')}\n추가 옵션 합계: ${won(c.a)}\n\nTOTAL: ${won(c.tot)}`;
+$('#copy').onclick=()=>{const c=calc(),txt='[GOUL 신청서]\n(비상업용 의뢰 기준 · 상업적 이용은 저작권 구매 후 별도 문의)\n\n'+TA.map((x,i)=>FQ[i]+'\n'+(((i===1&&picks()?picks()+'\n':'')+x.value.trim())||'-')).join('\n\n')+`\n\n[예상 견적]\n작업 유형: ${c.pl.n} (${c.pl.s})\n기본 금액: ${won(c.b)}\n할인(30%): -${won(c.dc)}\n\n[추가 옵션]\n${optLines('ko')}\n추가 옵션 합계: ${won(c.a)}\n\nTOTAL: ${won(c.tot)}`;
 copyText(txt).then(ok=>{$('#copy').textContent=ok?t('복사됨'):t('복사 실패 · 직접 선택해 주세요');setTimeout(()=>$('#copy').textContent=t('양식 복사'),ok?1200:2400)})};
 function copyText(s){return new Promise(res=>{const fb=()=>{try{const b=$('#copy').getBoundingClientRect(),a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;width:1px;height:1px;opacity:0;pointer-events:none;top:'+Math.max(0,Math.round(b.top))+'px';document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,s.length);const ok=document.execCommand('copy');document.body.removeChild(a);$('#copy').focus({preventScroll:true});res(!!ok)}catch(e){res(false)}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>res(true),fb)}else fb()})}
 
