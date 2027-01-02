@@ -668,30 +668,53 @@ p,li span{text-wrap:pretty}
 #qbar.show{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;font-size:15px;border:0;width:100%}
 #qbar b{font-size:21px}
 }
-/* 신청양식: 3단계 카드 */
-#price .bc.form{padding:0;border:0;border-radius:24px;background:var(--bg);box-shadow:0 12px 40px rgba(31,42,85,.12);overflow:hidden}
-.fnav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink)}
-.fnav button{min-height:64px;padding:10px 6px;border-bottom:4px solid transparent;color:#aab0bf;font-size:16px;font-weight:700;line-height:1.35}
-.fnav button[aria-current="step"]{color:#fff;border-bottom-color:var(--blue)}
-.fpane{padding:32px 28px 8px}.fpane[hidden]{display:none}
-.fpane>label{display:block;margin:32px 0 12px;font-size:19px;font-weight:700;letter-spacing:-.02em}
-.fpane>label:first-child{margin-top:0}
-.fpane>small{display:block;margin:-4px 0 12px;color:var(--sub);line-height:1.6}
-#price .fpane .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-#price .fpane .pick button{height:52px;padding:0 6px;border:2px solid transparent;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700}
-#price .fpane .pick button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
-.fpane>input,.fpane>textarea,#price .fpane #mood{display:block;box-sizing:border-box;width:100%;margin-top:10px;padding:14px 16px;border:2px solid transparent;border-radius:14px;background:var(--soft);font-family:inherit;outline:0}
-.fpane>input,#price .fpane #mood{height:52px}
-.fpane>textarea{min-height:130px;line-height:1.7;resize:vertical}
-.fpane>:is(input,textarea):focus{border-color:var(--blue);background:var(--bg)}
-.fpane>.ref{margin-top:28px;border-radius:14px}
-.fpane>details{margin-top:8px}
-#price .fpane>input{height:52px;border:2px solid transparent!important;border-radius:14px!important;background:var(--soft)!important}#price .fpane>input:focus{border-color:var(--blue)!important;background:var(--bg)!important}
-.fbtm{display:flex;gap:10px;padding:24px 28px 28px}
-.fbtm button{flex:1;height:52px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:700}
-.fbtm button.nx{flex:2;background:var(--blue);color:#fff}
-.fbtm button[hidden]{display:none}
-@media (max-width:900px){.fpane{padding:24px 16px 4px}.fbtm{padding:20px 16px}.fnav button{font-size:15px}}
+/* 신청양식: 쉬운 질문 2단계 */
+#price #apform{padding:0;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 12px 40px rgba(31,42,85,.1)}
+.fhi{padding:28px 28px 0}.fhi b{display:block;font-size:22px;line-height:1.4;letter-spacing:-.02em}#price .fhi p{margin:4px 0 0;font-size:16px;color:#565d6b}
+.fnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:22px 28px 0}
+.fnav button{width:100%;min-height:48px;padding:10px 0 0;border-top:4px solid #dfe3ea;color:#565d6b;font-size:16px;font-weight:700;line-height:1.35;text-align:left}
+.fnav button.done{border-color:#9db9ff}.fnav button[aria-current="step"]{border-color:var(--blue);color:#1d4fd6}
+.fpane{padding:32px 28px 4px}.fpane[hidden],.fsub[hidden],.fbtm button[hidden]{display:none}
+.fpane h3{margin:0 0 24px;font-size:24px;line-height:1.35;letter-spacing:-.03em;outline:0}
+.fq{margin:0 0 36px}
+#price .fq .qt{display:block;margin:0 0 4px;font-size:18px;font-weight:700;line-height:1.5}
+#price .fq small{display:block;margin:0;font-size:16px;line-height:1.6;color:#565d6b}
+#price .fq .ql{display:block;margin:16px 0 6px;font-size:16px;font-weight:500;color:var(--ink)}
+#price .fq .pick{gap:10px;margin-top:12px}
+#price .fq .pick button{position:relative;min-height:48px;padding:0 18px;border:1.5px solid #d3d8e1;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+#price .fq .pick button[hidden]{display:none}
+#price .fq .pick button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);color:#1d4fd6;font-weight:700}
+.fq .pick [aria-pressed="true"]::after{content:"";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (hover:hover){#price .fq .pick button:hover{border-color:var(--blue)}}
+#price .fq :is(input,textarea){display:block;width:100%;height:52px;margin:0;padding:12px 16px;border:1.5px solid #858d9c;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;line-height:1.6}
+#price .fq textarea{height:auto;min-height:112px;margin-top:10px;resize:vertical}
+#price .fq :is(input,textarea):focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:0}
+.fq ::placeholder{color:#6b7280;opacity:1}
+.fsub{margin-top:16px;padding:4px 20px 20px;border-radius:16px;background:var(--soft)}
+#price .fpane .notice{margin:20px 0 0;font-size:16px;color:#565d6b}#price .fpane .bl{color:#1d4fd6}
+#fpre{max-height:240px;margin:12px 0 0;color:var(--ink);padding:16px;overflow:auto;border-radius:14px;background:var(--soft);font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fbtm{display:flex;gap:10px;padding:20px 28px 28px}
+.fbtm button{flex:1;min-height:56px;padding:8px 12px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:700;line-height:1.35}
+.fbtm .nx{flex:2;background:var(--blue);color:#fff}.fbtm .nx:hover{background:#1d4fd6}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#price #apform{position:relative}
+#price .fq .qt{margin:0}
+#price .fq .pick+.sr+input{margin-top:10px}#price .fq input[hidden]{display:none}
+#price .fq .pick .exb{border-color:var(--ink);background:var(--ink);color:#fff}
+#price .fq .pick .exb[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.fq .pick .exb[aria-pressed="true"]::after{box-shadow:0 0 0 2px #fff}
+/* 여백 */
+#apform>#fpre{margin:0 28px 28px}
+.fsub .deb{grid-column:1/-1}#price .fsub .deb .pick{margin-top:0}#price .fq textarea:is(#c-l,#c-p){min-height:200px}
+#price #apform{letter-spacing:0}
+.fnav{padding-top:28px}.fnav button{min-height:32px;padding:0;border-top-width:5px;border-radius:3px}
+.fpane{padding-top:28px}#price .fq{margin-bottom:56px}#price .fq .qt{font-size:19px}
+#price .fq .pick{gap:14px 12px;margin-top:18px}#price .fq .pick+.sr+input{margin-top:18px}
+#price .fq textarea{margin-top:16px}.fend{counter-reset:n;list-style:none;margin:0 0 10px;padding:0;font-size:16px;font-weight:500;line-height:1.7}.fend li{counter-increment:n;position:relative;padding-left:26px}.fend li+li{margin-top:12px}
+.fend li::before{content:counter(n) ".";position:absolute;left:0;font-weight:700}.fend b{color:#1d4fd6;font-weight:700}
+.fsub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:28px;padding:0;background:none}#price .fsub .ql{margin:0 0 10px}
+#price .fq textarea{min-height:96px}
+@media (max-width:900px){.fsub{grid-template-columns:minmax(0,1fr)}#price #apform{border-radius:20px}.fhi{padding:24px 18px 0}.fnav{padding:20px 18px 0}.fpane{padding:28px 18px 4px}.fbtm{padding:18px}#price .fq .pick button{padding:0 15px}}
 </style>
 </head>
 <body>
@@ -737,14 +760,19 @@ p,li span{text-wrap:pretty}
 <div id="incl" aria-live="polite"></div>
 <div class="opts"><div class="oh"><h4 data-en="Add-on Options" data-ja="追加オプション">추가 옵션</h4><span>ADD OPTION</span></div><p class="od" id="od"></p><div id="opts"></div></div>
 
-<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form"><label data-en="Apparent gender" data-ja="見た目の性別">성별 느낌</label><div class="pick" data-k="성별" data-m="0"><button type="button" data-v="여성" aria-pressed="false"><span data-en="Female" data-ja="女性">여성</span></button><button type="button" data-v="남성" aria-pressed="false"><span data-en="Male" data-ja="男性">남성</span></button><button type="button" data-v="중성" aria-pressed="false"><span data-en="Androgynous" data-ja="中性">중성</span></button><button type="button" data-v="인외" aria-pressed="false"><span data-en="Non-human" data-ja="人外">인외</span></button></div><label data-en="Apparent age range" data-ja="外見上の年齢層">외관적 나이대</label><div class="pick" data-k="외관 나이대" data-m="0"><button type="button" data-v="아동" aria-pressed="false"><span data-en="Child" data-ja="子ども">아동</span></button><button type="button" data-v="10대" aria-pressed="false"><span data-en="Teens" data-ja="10代">10대</span></button><button type="button" data-v="20대" aria-pressed="false"><span data-en="20s" data-ja="20代">20대</span></button><button type="button" data-v="30대" aria-pressed="false"><span data-en="30s" data-ja="30代">30대</span></button><button type="button" data-v="40대 이상" aria-pressed="false"><span data-en="40+" data-ja="40代以上">40대 이상</span></button></div><input type="text" id="age" aria-label="외관적 나이대 직접 입력" placeholder="직접 입력 (ex. 20대 중반)" data-ph-en="Or type it (e.g. mid-20s)" data-ph-ja="直接入力（例：20代半ば）"><label for="mood" data-en="Mood" data-ja="雰囲気">분위기</label><div class="pick" data-k="분위기 키워드" data-m="1" style="margin-bottom:8px"><button type="button" data-v="청량" aria-pressed="false"><span data-en="Fresh" data-ja="爽やか">청량</span></button><button type="button" data-v="몽환" aria-pressed="false"><span data-en="Dreamy" data-ja="幻想的">몽환</span></button><button type="button" data-v="귀여움" aria-pressed="false"><span data-en="Cute" data-ja="かわいい">귀여움</span></button><button type="button" data-v="시크" aria-pressed="false"><span data-en="Chic" data-ja="クール">시크</span></button><button type="button" data-v="우아함" aria-pressed="false"><span data-en="Elegant" data-ja="上品">우아함</span></button><button type="button" data-v="발랄함" aria-pressed="false"><span data-en="Lively" data-ja="元気">발랄함</span></button><button type="button" data-v="나른함" aria-pressed="false"><span data-en="Languid" data-ja="気だるげ">나른함</span></button><button type="button" data-v="다크" aria-pressed="false"><span data-en="Dark" data-ja="ダーク">다크</span></button><button type="button" class="kwx" data-v="따뜻함" aria-pressed="false" hidden><span data-en="Warm" data-ja="温かい">따뜻함</span></button><button type="button" class="kwx" data-v="포근함" aria-pressed="false" hidden><span data-en="Cozy" data-ja="ほっこり">포근함</span></button><button type="button" class="kwx" data-v="청순" aria-pressed="false" hidden><span data-en="Innocent" data-ja="清楚">청순</span></button><button type="button" class="kwx" data-v="섹시" aria-pressed="false" hidden><span data-en="Sexy" data-ja="セクシー">섹시</span></button><button type="button" class="kwx" data-v="차분함" aria-pressed="false" hidden><span data-en="Calm" data-ja="落ち着き">차분함</span></button><button type="button" class="kwx" data-v="신비로움" aria-pressed="false" hidden><span data-en="Mysterious" data-ja="神秘的">신비로움</span></button><button type="button" class="kwx" data-v="펑키" aria-pressed="false" hidden><span data-en="Punk" data-ja="パンク">펑키</span></button><button type="button" class="kwx" data-v="고딕" aria-pressed="false" hidden><span data-en="Gothic" data-ja="ゴシック">고딕</span></button><button type="button" class="kwx" data-v="레트로" aria-pressed="false" hidden><span data-en="Retro" data-ja="レトロ">레트로</span></button><button type="button" class="kwx" data-v="사이버" aria-pressed="false" hidden><span data-en="Cyber" data-ja="サイバー">사이버</span></button><button type="button" class="kwx" data-v="동양풍" aria-pressed="false" hidden><span data-en="East Asian" data-ja="和風・東洋風">동양풍</span></button><button type="button" class="kwx" data-v="판타지" aria-pressed="false" hidden><span data-en="Fantasy" data-ja="ファンタジー">판타지</span></button><button type="button" class="kwx" data-v="화려함" aria-pressed="false" hidden><span data-en="Glamorous" data-ja="華やか">화려함</span></button><button type="button" class="kwx" data-v="단정함" aria-pressed="false" hidden><span data-en="Neat" data-ja="端正">단정함</span></button><button type="button" class="kwx" data-v="도도함" aria-pressed="false" hidden><span data-en="Haughty" data-ja="高飛車">도도함</span></button><button type="button" class="kwx" data-v="장난스러움" aria-pressed="false" hidden><span data-en="Playful" data-ja="いたずらっぽい">장난스러움</span></button><button type="button" class="kwx" data-v="활발함" aria-pressed="false" hidden><span data-en="Energetic" data-ja="活発">활발함</span></button><button type="button" class="kwx" data-v="수줍음" aria-pressed="false" hidden><span data-en="Shy" data-ja="恥じらい">수줍음</span></button><button type="button" class="kwx" data-v="다정함" aria-pressed="false" hidden><span data-en="Gentle" data-ja="優しい">다정함</span></button><button type="button" class="kwx" data-v="카리스마" aria-pressed="false" hidden><span data-en="Charismatic" data-ja="カリスマ">카리스마</span></button><button type="button" class="kwx" data-v="성숙함" aria-pressed="false" hidden><span data-en="Mature" data-ja="大人っぽい">성숙함</span></button><button type="button" class="kwx" data-v="순수함" aria-pressed="false" hidden><span data-en="Pure" data-ja="純粋">순수함</span></button><button type="button" class="kwx" data-v="퇴폐미" aria-pressed="false" hidden><span data-en="Decadent" data-ja="退廃的">퇴폐미</span></button><button type="button" class="kwx" data-v="병약함" aria-pressed="false" hidden><span data-en="Frail" data-ja="病弱">병약함</span></button><button type="button" class="kwx" data-v="음침함" aria-pressed="false" hidden><span data-en="Gloomy" data-ja="陰気">음침함</span></button><button type="button" class="kwx" data-v="중성미" aria-pressed="false" hidden><span data-en="Androgynous" data-ja="中性的">중성미</span></button><button type="button" class="kwx" data-v="스트릿" aria-pressed="false" hidden><span data-en="Street" data-ja="ストリート">스트릿</span></button><button type="button" class="kwx" data-v="Y2K" aria-pressed="false" hidden><span data-en="Y2K" data-ja="Y2K">Y2K</span></button><button type="button" class="kwx" data-v="스팀펑크" aria-pressed="false" hidden><span data-en="Steampunk" data-ja="スチームパンク">스팀펑크</span></button><button type="button" class="kwx" data-v="로맨틱" aria-pressed="false" hidden><span data-en="Romantic" data-ja="ロマンチック">로맨틱</span></button><button type="button" class="kwx" data-v="빈티지" aria-pressed="false" hidden><span data-en="Vintage" data-ja="ヴィンテージ">빈티지</span></button><button type="button" class="kwx" data-v="서양풍" aria-pressed="false" hidden><span data-en="Western" data-ja="洋風">서양풍</span></button><button type="button" class="kwx" data-v="SF" aria-pressed="false" hidden><span data-en="Sci-fi" data-ja="SF">SF</span></button><button type="button" class="kwx" data-v="동화풍" aria-pressed="false" hidden><span data-en="Fairytale" data-ja="童話風">동화풍</span></button><button type="button" class="kwx" data-v="천사" aria-pressed="false" hidden><span data-en="Angelic" data-ja="天使">천사</span></button><button type="button" class="kwx" data-v="악마" aria-pressed="false" hidden><span data-en="Devilish" data-ja="悪魔">악마</span></button><button type="button" class="kwx" data-v="동물 느낌" aria-pressed="false" hidden><span data-en="Animal-like" data-ja="動物っぽい">동물 느낌</span></button><button type="button" id="kwmore" aria-label="키워드 더 보기" aria-expanded="false">+</button></div><input type="text" id="mood" placeholder="ex. 몽환적이고 청량한, 나른한 고양이 느낌" data-ph-en="ex. dreamy and fresh, like a sleepy cat" data-ph-ja="ex. 幻想的で爽やか、気だるげな猫のような感じ"><label data-en="1. Streamer nickname / Platform / Planned debut date" data-ja="1. 配信用ニックネーム / プラットフォーム / デビュー予定時期">1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기</label>
-<small data-en="If this is not for streaming, write 'N/A'" data-ja="配信用でなく該当しない場合は「記載なし」とご記入ください">방송용이 아니라서 해당 사항이 없다면 '기재 X'라고 적어 주세요</small><textarea></textarea>
-<label data-en="2. Character traits (body type / personality / RP / streaming style, etc.)" data-ja="2. キャラクターの特徴（体型 / 性格 / RP / 配信スタイルなど）">2. 캐릭터 특징 (체형 / 성격 / RP / 방송 스타일 등)</label>
-<small data-en="Briefly: body type, hair color, must-haves" data-ja="体型、髪色、入れたいものを簡単に">체형, 머리색, 꼭 넣고 싶은 것을 짧게 적어 주세요</small><textarea></textarea>
-<label data-en="3. Requests · additional questions" data-ja="3. ご要望・追加のお問い合わせ">3. 요청 · 추가 문의 사항</label>
-<small data-en="e.g. keep private, extra parts you want to add, etc." data-ja="例）非公開のご希望、追加したいパーツなど">예) 비공개 요청, 추가하고 싶은 파츠 등</small><textarea></textarea>
-<div class="ref"><b data-en="Visual references: the more, the better!" data-ja="ビジュアル資料は多いほど助かります！">시각적 레퍼런스는 많을수록 좋아요!</b><span data-en="When you send your inquiry, please attach plenty of images of the style you love. The more there are, the closer the result." data-ja="お問い合わせの際に、好きな雰囲気の画像をたくさん添付してください。多いほど理想に近づきます。">문의 넣으실 때 좋아하는 느낌의 이미지를 최대한 많이 첨부해 주세요. 많을수록 원하는 느낌에 가깝게 나옵니다.</span></div>
-<details><summary data-en="ⓒ Non-commercial terms" data-ja="ⓒ 非商用についての案内">ⓒ 비상업용 기준 안내</summary><p class="notice" style="margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)" data-en="※ This form is for <b class='bl'>non-commercial commissions</b> only.<br>For commercial use (merchandise production &amp; sales, etc.), a <b class='bl'>copyright purchase</b> is available. Please <b class='bl'>inquire separately</b> before applying." data-ja="※ このフォームは<b class='bl'>非商用のご依頼</b>が基準です。<br>商用利用（グッズの制作・販売など）をご希望の場合は<b class='bl'>著作権の買取</b>が可能ですので、お申し込み前に<b class='bl'>別途お問い合わせ</b>ください。">※ 이 신청서는 <b class="bl">비상업용 의뢰</b> 기준입니다.<br>상업적 이용(굿즈 제작·판매 등)을 원하시면 <b class="bl">저작권 구매</b>가 가능하며, 신청 전에 <b class="bl">별도로 문의</b>해 주세요.</p></details></div></div>
+<div id="applyslot"><div class="hd" style="margin-top:80px"><h2><sup>07</sup><bdi data-en="Application Form" data-ja="申込フォーム">신청 양식</bdi></h2><span>APPLY</span></div><div class="bc form" id="apform">
+<ol class="fnav"></ol>
+<div class="fpane" hidden><h3 class="sr" tabindex="-1" data-en="Basics" data-ja="基本情報">기본 정보</h3>
+<div class="fq" role="group" aria-labelledby="q-s-t"><b class="qt" id="q-s-t" data-en="For streaming?" data-ja="配信用ですか？">방송용인가요?</b><div class="pick" id="isst" data-m="0"><button type="button" data-v="Y" aria-pressed="false"><span data-en="Yes" data-ja="はい">네</span></button><button type="button" data-v="N" aria-pressed="false"><span data-en="No" data-ja="いいえ">아니요</span></button></div><div class="fsub" id="stf" hidden><div class="deb" role="group" aria-labelledby="deb-t"><b class="ql" id="deb-t" data-en="Debuted?" data-ja="デビュー状況">데뷔 여부</b><div class="pick" id="deb" data-m="0"><button type="button" data-v="데뷔 전" aria-pressed="false"><span data-en="Not yet" data-ja="デビュー前">데뷔 전</span></button><button type="button" data-v="데뷔 완료" aria-pressed="false"><span data-en="Debuted" data-ja="デビュー済み">데뷔 완료</span></button></div></div><div><label class="ql" for="s-n" data-en="Name" data-ja="ニックネーム">닉네임</label><input id="s-n" type="text" autocomplete="off"></div><div><label class="ql" for="s-p" data-en="Platform" data-ja="プラットフォーム">플랫폼</label><input id="s-p" type="text" autocomplete="off"></div></div></div>
+<div class="fq" role="group" aria-labelledby="q-g-t"><b class="qt" id="q-g-t" data-en="Gender" data-ja="性別">성별</b><div class="pick" data-k="성별" data-m="0"><button type="button" data-v="여성" aria-pressed="false"><span data-en="Female" data-ja="女性">여성</span></button><button type="button" data-v="남성" aria-pressed="false"><span data-en="Male" data-ja="男性">남성</span></button><button type="button" data-v="중성" aria-pressed="false"><span data-en="Androgynous" data-ja="中性">중성</span></button><button type="button" class="exb" data-v="" aria-pressed="false" aria-controls="sex"><span data-en="Type it" data-ja="直接入力">직접 입력</span></button></div><label class="sr" for="sex" data-en="Type a gender" data-ja="性別を直接入力">성별 직접 입력</label><input id="sex" type="text" autocomplete="off" hidden placeholder="예) 인외, 요정" data-ph-en="e.g. non-human, fairy" data-ph-ja="例）人外、妖精"></div>
+<div class="fq" role="group" aria-labelledby="q-a-t"><b class="qt" id="q-a-t" data-en="Apparent age" data-ja="外見年齢">외관상 나이대</b><div class="pick" data-k="외관 나이대" data-m="0"><button type="button" data-v="아동" aria-pressed="false"><span data-en="Child" data-ja="子ども">아동</span></button><button type="button" data-v="10대" aria-pressed="false"><span data-en="Teens" data-ja="10代">10대</span></button><button type="button" data-v="20대" aria-pressed="false"><span data-en="20s" data-ja="20代">20대</span></button><button type="button" data-v="30대" aria-pressed="false"><span data-en="30s" data-ja="30代">30대</span></button><button type="button" data-v="40대 이상" aria-pressed="false"><span data-en="40+" data-ja="40代以上">40대 이상</span></button><button type="button" class="exb" data-v="" aria-pressed="false" aria-controls="age"><span data-en="Type it" data-ja="直接入力">직접 입력</span></button></div><label class="sr" for="age" data-en="Type an age" data-ja="年齢を直接入力">나이대 직접 입력</label><input id="age" type="text" autocomplete="off" hidden placeholder="예) 20대 중반" data-ph-en="e.g. mid-20s" data-ph-ja="例）20代半ば"></div>
+</div>
+<div class="fpane" hidden><h3 class="sr" tabindex="-1" data-en="Character" data-ja="キャラクター">캐릭터</h3>
+<div class="fq"><label class="qt" for="c-l" data-en="Looks" data-ja="見た目">외모</label><textarea id="c-l" rows="6" placeholder="예) 은색 단발, 작은 키, 고양이 귀" data-ph-en="e.g. silver bob, short, cat ears" data-ph-ja="例）銀髪ボブ、小柄、猫耳"></textarea></div>
+<div class="fq"><label class="qt" for="c-p" data-en="Personality · streaming style" data-ja="性格・配信スタイル">성격 · 방송 스타일</label><textarea id="c-p" rows="6" placeholder="예) 느긋하고 장난기 많음, 게임 방송" data-ph-en="e.g. laid-back, playful, game streams" data-ph-ja="例）のんびり、いたずら好き、ゲーム配信"></textarea></div>
+<div class="fq"><label class="qt" for="c-r" data-en="Requests" data-ja="ご要望">요청 사항</label><textarea id="c-r" rows="2" placeholder="예) 데뷔 전까지 비공개" data-ph-en="e.g. keep private until debut" data-ph-ja="例）デビューまで非公開"></textarea></div>
+<ol class="fend"><li data-en="Copy the form and send it to the artist <b>with your images</b>." data-ja="フォームをコピーし、<b>画像と一緒に</b>作家へお問い合わせください。">양식을 복사하고 <b>이미지와 함께</b> 작가에게 문의해 주세요.</li><li data-en="The <b>more detailed references</b> you send, the closer the result will be to what you want." data-ja="参考画像が<b>多く詳しいほど</b>、ご希望の雰囲気に近づきます。">이미지 레퍼런스가 <b>많고 상세할수록</b> 원하는 느낌에 가깝게 나옵니다.</li><li data-en="Commercial use needs a <b>copyright purchase</b>, so please ask before applying." data-ja="商用利用には<b>著作権の買取</b>が必要ですので、お申し込み前にお問い合わせください。">상업적 이용은 <b>저작권 구매</b>가 필요하니 신청 전에 문의해 주세요.</li></ol></div>
+<div class="fbtm"><button type="button" class="pv"></button><button type="button" class="nx"></button><button type="button" class="nx" id="fcopy"></button></div></div></div>
 </div>
 
 <aside class="quote"><small>LIVE QUOTE</small><h3 data-en="Estimate" data-ja="お見積り">예상 견적</h3>
@@ -1062,17 +1090,27 @@ const RIG_TEXT=[
 function rincR(){$('#rinc').innerHTML=RIG_TEXT.map(x=>`<div><b>${t(x.t)}</b><span>${t(x.d)}</span></div>`).join('')}
 
 /* ===================== 신청서 · 복사 ===================== */
-const FQ=['1. 방송 닉네임 / 플랫폼 / 데뷔 예정 시기','2. 캐릭터 특징','3. 요청 · 추가 문의 사항'],TA=[...document.querySelectorAll('.form textarea')];
-function upd(){TA.forEach((x,i)=>{const v=((i===1?picks()+' ':'')+x.value).replace(/\s+/g,' ').trim();$('#qf'+i).textContent=v||'-'});}
-function picks(){return [...document.querySelectorAll('.pick')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v);if(g.dataset.k==='외관 나이대'&&$('#age').value.trim())v.push($('#age').value.trim());return v.length?g.dataset.k+': '+v.join(', '):''}).concat($('#mood').value.trim()?'분위기: '+$('#mood').value.trim():'').filter(Boolean).join(' / ')}
-$('#mood').addEventListener('input',()=>upd());
-$('#age').addEventListener('input',()=>{if($('#age').value.trim())document.querySelectorAll('.pick[data-k="외관 나이대"] button').forEach(x=>x.setAttribute('aria-pressed','false'));upd()});
-document.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(g.dataset.m==='0')g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);if(g.dataset.k==='외관 나이대')$('#age').value='';upd()});
-TA.forEach(x=>x.addEventListener('input',upd));upd();
+const FQ=['1. 방송 닉네임 / 플랫폼 / 데뷔 여부','2. 캐릭터 특징','3. 요청 · 추가 문의 사항'];
+const val=id=>$('#'+id).value.trim(),named=l=>l.filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
+/* 쉬운 질문의 답을 작가님이 받던 1·2·3번 양식에 맞춰 모아요 */
+function ans(i){
+  if(i===2)return val('c-r');
+  if(i===1)return [picks(),...named([['외형',val('c-l')],['성격 · 방송 스타일',val('c-p')]])].filter(Boolean).join('\n');
+  const b=$('#isst [aria-pressed="true"]');if(!b)return '';
+  return b.dataset.v==='N'?'방송용 아님':named([['닉네임',val('s-n')],['플랫폼',val('s-p')],['데뷔 여부',$('#deb [aria-pressed="true"]')?.dataset.v]]).join(' / ')||'방송용 (세부 내용 미정)';
+}
+function formText(){const c=calc();return '[GOUL 신청서]\n(비상업용 의뢰 기준 · 상업적 이용은 저작권 구매 후 별도 문의)\n\n'+FQ.map((q,i)=>q+'\n'+(ans(i)||'-')).join('\n\n')+`\n\n[예상 견적]\n작업 유형: ${c.pl.n} (${c.pl.s})\n기본 금액: ${won(c.b)}\n할인(30%): -${won(c.dc)}\n\n[추가 옵션]\n${optLines('ko')}\n추가 옵션 합계: ${won(c.a)}\n\nTOTAL: ${won(c.tot)}`}
+function upd(){
+  document.querySelectorAll('.exb').forEach(x=>{const on=x.getAttribute('aria-pressed')==='true';$('#'+x.getAttribute('aria-controls')).hidden=!on;x.setAttribute('aria-expanded',on)});
+  const b=$('#isst [aria-pressed="true"]');$('#stf').hidden=!b||b.dataset.v!=='Y';
+  FQ.forEach((_,i)=>$('#qf'+i).textContent=ans(i).replace(/\s+/g,' ')||'-');
+}
+function picks(){return [...document.querySelectorAll('.pick[data-k]')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v).filter(Boolean);const x=g.querySelector('.exb'),w=x?val(x.getAttribute('aria-controls')):'';if(w)v.push(w);return v.length?g.dataset.k+': '+v.join(', '):''}).concat([]).filter(Boolean).join(' / ')}
+document.querySelectorAll('.pick').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';if(g.dataset.m==='0')g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);const x=g.querySelector('.exb'),f=x&&$('#'+x.getAttribute('aria-controls'));if(f)f.value='';upd();if(b===x&&on)f.focus()});
+document.querySelectorAll('#apform :is(input,textarea)').forEach(x=>x.addEventListener('input',upd));
 /* 복사되는 신청서는 작가님이 읽기 쉽도록 항상 한국어 양식으로 만들어집니다 */
-$('#copy').onclick=()=>{const c=calc(),txt='[GOUL 신청서]\n(비상업용 의뢰 기준 · 상업적 이용은 저작권 구매 후 별도 문의)\n\n'+TA.map((x,i)=>FQ[i]+'\n'+(((i===1&&picks()?picks()+'\n':'')+x.value.trim())||'-')).join('\n\n')+`\n\n[예상 견적]\n작업 유형: ${c.pl.n} (${c.pl.s})\n기본 금액: ${won(c.b)}\n할인(30%): -${won(c.dc)}\n\n[추가 옵션]\n${optLines('ko')}\n추가 옵션 합계: ${won(c.a)}\n\nTOTAL: ${won(c.tot)}`;
-copyText(txt).then(ok=>{$('#copy').textContent=ok?t('복사됨'):t('복사 실패 · 직접 선택해 주세요');setTimeout(()=>$('#copy').textContent=t('양식 복사'),ok?1200:2400)})};
-function copyText(s){return new Promise(res=>{const fb=()=>{try{const b=$('#copy').getBoundingClientRect(),a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;width:1px;height:1px;opacity:0;pointer-events:none;top:'+Math.max(0,Math.round(b.top))+'px';document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,s.length);const ok=document.execCommand('copy');document.body.removeChild(a);$('#copy').focus({preventScroll:true});res(!!ok)}catch(e){res(false)}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>res(true),fb)}else fb()})}
+['#copy','#fcopy'].map($).forEach(b=>b.onclick=()=>copyText(formText(),b).then(ok=>{b.textContent=ok?t('복사됨'):t('복사 실패 · 직접 선택해 주세요');let p=$('#fpre');if(p)p.remove();if(!ok){/* 자동 복사가 막힌 브라우저에서는 직접 복사할 수 있게 내용을 보여줘요 */p=document.createElement('pre');p.id='fpre';p.tabIndex=0;p.textContent=formText();(b.id==='copy'?b:b.parentElement).after(p);getSelection().selectAllChildren(p)}setTimeout(()=>b.textContent=t('양식 복사'),ok?1200:2400)}));
+function copyText(s,btn){return new Promise(res=>{const fb=()=>{try{const b=btn.getBoundingClientRect(),a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:0;width:1px;height:1px;opacity:0;pointer-events:none;top:'+Math.max(0,Math.round(b.top))+'px';document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,s.length);const ok=document.execCommand('copy');document.body.removeChild(a);btn.focus({preventScroll:true});res(!!ok)}catch(e){res(false)}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>res(true),fb)}else fb()})}
 
 /* ===================== 예약 슬롯 (데이터는 파일 맨 위 SLOT_INPUT 에서 수정) ===================== */
 const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1091,7 +1129,7 @@ function setLang(l,save){
   document.documentElement.lang=l;
   document.title=l==='en'?'GOUL – Illustration X Rigging':l==='ja'?'GOUL – イラスト X リギング':'GOUL – 일러스트 X 리깅';
   document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  applyStatic();steps(tabIdx);slotsR();mdR();pfR();rigR();rincR();render();moreR();
+  applyStatic();steps(tabIdx);slotsR();mdR();pfR();rigR();rincR();render();moreR();upd();
   $('#copy').textContent=t('양식 복사');
   $('#lbx').setAttribute('aria-label',t('닫기'));
   document.querySelectorAll('.lbar').forEach(b=>b.setAttribute('aria-label',t(+b.dataset.d<0?'이전':'다음')));
@@ -1232,13 +1270,6 @@ fetch('https://open.er-api.com/v6/latest/KRW').then(r=>r.json()).then(j=>{
 })();
 </script>
 <script>
-/* 분위기 키워드 더 보기: 접어도 선택한 키워드는 남아 있어요 */
-(()=>{const b=document.getElementById('kwmore');let open=false;
-b.addEventListener('click',e=>{e.stopPropagation();open=!open;
-document.querySelectorAll('.kwx').forEach(x=>x.hidden=!open&&x.getAttribute('aria-pressed')!=='true');
-b.textContent=open?'−':'+';b.setAttribute('aria-expanded',open)});})();
-</script>
-<script>
 /* 요금제를 누르면 포함 항목이 바뀌어요 */
 (()=>{
 const box=document.getElementById('incl'),cards=document.getElementById('cards');
@@ -1328,29 +1359,24 @@ ul.addEventListener('pointerover',e=>set(e,true));ul.addEventListener('pointerou
 </script>
 <button type="button" id="qbar"><span data-en="Estimate" data-ja="お見積り">예상 견적</span><b></b></button>
 <script>
-/* 모바일: 가격안내를 보는 동안 합계를 아래에 고정 */
+/* 모바일: 가격안내를 보는 동안 합계를 아래에 고정 (신청서를 쓸 때는 가리지 않게 숨김) */
 (()=>{const bar=document.getElementById('qbar'),sec=document.getElementById('price'),q=sec.querySelector('.quote'),sum=document.getElementById('qs');
 const up=()=>{const r=sec.getBoundingClientRect(),y=q.getBoundingClientRect().top;bar.querySelector('b').textContent=sum.textContent;
-bar.classList.toggle('show',r.top<innerHeight*.5&&y>innerHeight-80&&r.bottom>innerHeight&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))};
+bar.classList.toggle('show',r.top<innerHeight*.5&&y>innerHeight-80&&r.bottom>innerHeight&&document.getElementById('applyslot').getBoundingClientRect().top>innerHeight*.7&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))};
 addEventListener('scroll',up,{passive:true});addEventListener('resize',up);addEventListener('focusin',up);addEventListener('focusout',up);
 new MutationObserver(up).observe(sum,{childList:true,characterData:true,subtree:true});
 bar.onclick=()=>q.scrollIntoView({behavior:'smooth'})})();
 </script>
 <script>
-/* 신청양식을 3단계로 나눠 보여줘요 (입력값은 그대로 유지) */
-(()=>{const form=document.querySelector('#price .bc.form');if(!form)return;
-const kids=[...form.children],lb=kids.filter(c=>c.tagName==='LABEL'),cut=[0,kids.indexOf(lb[3]),kids.indexOf(lb[5]),kids.length];
-const el=(tag,cls)=>{const x=document.createElement(tag);x.className=cls;if(tag==='button')x.type='button';return x};
-const nav=el('div','fnav'),btm=el('div','fbtm'),prev=el('button','pv'),next=el('button','nx');
-const panes=[0,1,2].map(i=>{const p=el('div','fpane');p.append(...kids.slice(cut[i],cut[i+1]));return p});
-const tabs=panes.map(()=>el('button',''));let cur=0;
-const TX={ko:['원하는 느낌','캐릭터 이야기','요청 사항','이전','다음'],en:['The mood','Your character','Requests','Back','Next'],ja:['イメージ','キャラクター','ご要望','戻る','次へ']};
-const draw=()=>{const x=TX[(document.documentElement.lang||'ko').slice(0,2)]||TX.ko;
-tabs.forEach((b,i)=>{b.textContent=x[i];i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');panes[i].hidden=i!==cur});
-prev.textContent=x[3];next.textContent=x[4];prev.hidden=cur===0;next.hidden=cur===2;btm.style.display=''};
-const go=i=>{cur=i;draw();if(form.getBoundingClientRect().top<0)form.scrollIntoView()};
+/* 신청양식 단계 이동 (입력값은 그대로 유지) */
+(()=>{const form=document.getElementById('apform'),nav=form.querySelector('.fnav'),panes=[...form.querySelectorAll('.fpane')],[prev,next,copy]=form.querySelectorAll('.fbtm button');
+const TX={ko:['기본 정보','캐릭터','이전','다음','신청 단계'],en:['Basics','Character','Back','Next','Form steps'],ja:['基本情報','キャラクター','戻る','次へ','申込ステップ']};
+const tabs=panes.map(()=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';li.append(b);nav.append(li);return b});let cur=0;
+const draw=()=>{const x=TX[document.documentElement.lang]||TX.ko;nav.setAttribute('aria-label',x[4]);
+tabs.forEach((b,i)=>{b.setAttribute('aria-label',(i+1)+'. '+x[i]);b.classList.toggle('done',i<cur);i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');panes[i].hidden=i!==cur});
+prev.textContent=x[2];next.textContent=x[3];prev.hidden=cur===0;next.hidden=cur===1;copy.hidden=cur!==1;copy.textContent=t('양식 복사');};
+const go=i=>{cur=i;draw();panes[i].querySelector('h3').focus({preventScroll:true});if(form.getBoundingClientRect().top<0)form.scrollIntoView()};
 tabs.forEach((b,i)=>b.onclick=()=>go(i));prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-nav.append(...tabs);btm.append(prev,next);form.append(nav,...panes,btm);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});draw()})();
 </script>
 </body>
