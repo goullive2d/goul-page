@@ -766,14 +766,17 @@ p,li span{text-wrap:pretty}
 .port #rimg{aspect-ratio:1/1}.port #rimg :is(img,video){object-fit:cover}
 }
 /* ===== 글자 크기 기준 =====
-   제목 34(모바일 27) > 소제목 20(18) > 본문 15(14) > 작은 글 13(12) : 단계마다 차이가 분명하게 */
+   제목 28(모바일 23) > 소제목 20(18) > 본문 15(14) > 작은 글 13(12) : 단계마다 차이가 분명하게 */
 body{font-size:15px;letter-spacing:0}
 .lang button{height:32px;padding:0 12px;font-size:13px}
+/* 지운 선: 첫 화면 아래 · 예약 슬롯 위 · 작업과정 탭 아래 */
+.hero{border-bottom:0}.hd[data-n="0"]{border-top:0}#steps .wfg:first-child{border-top:0!important;padding-top:16px}
 /* 제목 */
 .hd{padding-top:20px;margin-bottom:30px}
-.hd h2{font-size:34px!important;font-weight:800;letter-spacing:-.035em;gap:14px}.hd h2 sup{font-size:14px!important;letter-spacing:0;color:var(--blue);font-weight:700}
+.hd{border-top-color:#e3e6ec}#steps .wfg,#price .opts{border-top-color:#e3e6ec!important}.trio ol{border-top:1px solid #e3e6ec}
+.hd h2{font-size:28px!important;font-weight:800;letter-spacing:-.035em;gap:14px}.hd h2 sup{font-size:14px!important;letter-spacing:0;color:var(--blue);font-weight:700}
 .hi p{font-size:32px}.hi small{font-size:13px;margin-top:14px}
-.trio h2{font-size:36px!important;font-weight:800}
+.trio h2{font-size:30px!important;font-weight:800}
 .mdt .sum dd,#price .pc strong,.tot strong{font-size:30px!important;font-weight:800}
 /* 소제목 */
 .trio b,.mdt h3,.pfsec h3,#steps .wfg h3,#price .oh h4,.quote h3,.bc h4{font-size:20px!important;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
@@ -795,8 +798,8 @@ body{font-size:15px;letter-spacing:0}
 #price .fq .pick button{min-height:44px}#price .fq input{height:48px}.fbtm button{min-height:52px}
 @media (max-width:900px){
 .hd{padding-top:16px;margin-bottom:22px}
-.hd h2{font-size:27px!important;gap:10px}.hd h2 sup{font-size:13px!important}
-.hi p{font-size:24px}.trio h2{font-size:28px!important}
+.hd h2{font-size:23px!important;gap:10px}.hd h2 sup{font-size:13px!important}
+.hi p{font-size:24px}.trio h2{font-size:24px!important}
 .mdt .sum dd,.tot strong{font-size:27px!important}#price #cards .pc strong{font-size:22px!important}
 .mdt h3,.pfsec h3,#steps .wfg h3,#price .oh h4,.quote h3,.bc h4{font-size:18px!important}
 .trio b,#steps b,#rinc b{font-size:16px!important}#price .fq .qt{font-size:17px!important}
@@ -805,7 +808,7 @@ body{font-size:15px;letter-spacing:0}
 .sl-l p,#steps .sx,.notes,#rinc span,.bc p,.fend,.tbl,#opts .opt,#opts .opt>b,#opts .opt>span,#price .pc b,#tabs button,#rl b{font-size:14px!important}
 #incl li,#price .pc strong s{font-size:12px!important}.bc p.n{font-size:13px!important}
 }
-@media (max-width:374px){.hi p{font-size:21px}.trio h2{font-size:25px!important}#price .pc strong s::after{margin-left:4px}.trio b{font-size:14px!important}#price #cards .pc strong{font-size:19px!important}#opts .opt>b,#opts .opt>span{font-size:13px!important}}
+@media (max-width:374px){.hi p{font-size:21px}.trio h2{font-size:22px!important}#price .pc strong s::after{margin-left:4px}.trio b{font-size:14px!important}#price #cards .pc strong{font-size:19px!important}#opts .opt>b,#opts .opt>span{font-size:13px!important}}
 </style>
 </head>
 <body>
