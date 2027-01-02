@@ -111,7 +111,7 @@ const MODEL_INFO={
 :root{--bg:#fff;--ink:#14161c;--sub:#6b7280;--line:#e5e7eb;--blue:#2762ff;--blue-l:#eef3ff;--soft:#f5f6f8;--red:#e0414b;color-scheme:only light}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);overflow-x:hidden;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.65 "Paperlogy","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Paperlogy","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 textarea,input{font-family:inherit}
 img,video{max-width:100%}
@@ -123,16 +123,16 @@ section{margin-top:88px}
 /* 히어로 */
 .hero{position:relative;display:grid;grid-template-columns:1fr 300px;align-items:end;gap:32px;padding:88px 0 0;border-bottom:1px solid var(--line)}
 .lang{position:absolute;top:20px;right:0;display:flex;gap:4px}
-.lang button{height:28px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:700;color:var(--sub);border:1px solid var(--line)}
+.lang button{height:28px;padding:0 12px;border-radius:99px;font-size:15px;font-weight:700;color:var(--sub);border:1px solid var(--line)}
 .lang button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .hi{grid-column:1;align-self:center;padding-bottom:56px}
 .hi p{margin:0;font-size:28px;line-height:1.4;font-weight:500;letter-spacing:-.03em}
 .hi b{font-weight:700}
 .hi mark{background:var(--blue-l);color:var(--blue);padding:0 6px;border-radius:4px;font-weight:700}
-.hi small{display:block;margin-top:16px;font-size:12px;color:var(--sub);letter-spacing:.06em}
-.hi .ev{display:inline-block;margin-bottom:12px;font-size:12px;color:var(--blue)}
+.hi small{display:block;margin-top:16px;font-size:15px;color:var(--sub);letter-spacing:.06em}
+.hi .ev{display:inline-block;margin-bottom:12px;font-size:15px;color:var(--blue)}
 .btns{grid-column:1;display:flex;gap:8px;margin-top:-32px;padding-bottom:48px}
-.btns button{height:44px;padding:0 24px;border-radius:8px;font-size:14px;font-weight:700}
+.btns button{height:44px;padding:0 24px;border-radius:8px;font-size:16px;font-weight:700}
 .b1{background:var(--blue);color:#fff}
 .b2{border:1px solid var(--ink)!important;color:var(--ink)}
 .b1:hover{background:#1d4fd6}.b2:hover{background:var(--soft)}
@@ -143,27 +143,27 @@ section{margin-top:88px}
 
 /* 섹션 제목 */
 .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;padding-top:14px;border-top:1px solid var(--ink)}
-.hd h2{margin:0;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
-.hd h2 sup{font-size:12px;color:var(--sub);vertical-align:baseline;position:static;margin:0;font-weight:500}
+.hd h2{margin:0;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
+.hd h2 sup{font-size:15px;color:var(--sub);vertical-align:baseline;position:static;margin:0;font-weight:500}
 .hd span{display:none}
 
 /* 예약 현황 */
 .sl{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
-.sl-l small{display:block;font-size:12px;color:var(--blue);margin-bottom:8px}
+.sl-l small{display:block;font-size:15px;color:var(--blue);margin-bottom:8px}
 .sl-l h3{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
-.sl-lg{display:flex;gap:16px;font-size:12px;color:var(--sub)}
+.sl-lg{display:flex;gap:16px;font-size:15px;color:var(--sub)}
 .sl-lg span{display:flex;align-items:center;gap:6px}
-.sl-l p{margin:16px 0 0;color:var(--sub);font-size:13px;line-height:1.8}
+.sl-l p{margin:16px 0 0;color:var(--sub);font-size:16px;line-height:1.8}
 .sd{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--blue);background:#fff}
 .sd.f{background:var(--blue)}
 .sl-r ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .sl-r li{display:flex;align-items:center;height:52px;border-bottom:1px solid var(--line)}
-.sl-r li b{width:72px;font-size:15px;font-weight:700}
+.sl-r li b{width:72px;font-size:17px;font-weight:700}
 .sl-r .sds{display:flex;gap:6px;flex:1}
 .sl-r .sds .sd{width:18px;height:18px}
-.sl-r li em{font-style:normal;font-size:13px;color:var(--sub)}
+.sl-r li em{font-style:normal;font-size:16px;color:var(--sub)}
 .sl-r li.ok em{color:var(--blue);font-weight:700}
-.sl-n{margin:10px 0 0;font-size:12px;color:var(--sub);text-align:right}
+.sl-n{margin:10px 0 0;font-size:15px;color:var(--sub);text-align:right}
 
 /* 판매 모델 */
 .md{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
@@ -171,14 +171,14 @@ section{margin-top:88px}
 .mdp{display:block;width:100%;aspect-ratio:4/5;background:var(--soft);border-right:1px solid var(--ink);cursor:zoom-in}
 .mdp img,.mdp video{display:block;width:100%;height:100%;object-fit:contain}
 .mdt{display:flex;flex-direction:column;align-items:flex-start;padding:32px 28px;min-width:0}
-.mdt em{font-style:normal;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--blue);color:#fff}
+.mdt em{font-style:normal;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--blue);color:#fff}
 .mdt h3{margin:14px 0 0;font-size:26px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
-.mds{width:100%;margin-top:18px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.mds{width:100%;margin-top:18px;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
 .mds p{display:flex;gap:8px;margin:0 0 10px}
 .mds b{flex:none;font-weight:700}
 .mds span{color:var(--sub);min-width:0}
 .mdt dl{width:100%;margin:auto 0 0;padding-top:16px}
-.mdt dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+.mdt dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding:7px 0;border-top:1px dashed var(--line);font-size:16px}
 .mdt dt{color:var(--sub)}
 .mdt dd{margin:0 0 0 auto;font-weight:700}
 .mdt dl .sum{border-top:1px solid var(--ink);padding:12px 0 0;margin-top:4px}
@@ -193,11 +193,11 @@ section{margin-top:88px}
 /* 포트폴리오 */
 .pf{--pfh:420px;display:flex;flex-direction:column;gap:40px}
 .pfrh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.pfrh small{font-size:12px;color:var(--blue);font-weight:700}
-.pfrh b{font-size:15px;font-weight:700}
-.pfrh em{font-style:normal;font-size:12px;color:var(--sub)}
+.pfrh small{font-size:15px;color:var(--blue);font-weight:700}
+.pfrh b{font-size:17px;font-weight:700}
+.pfrh em{font-style:normal;font-size:15px;color:var(--sub)}
 .pfa{margin-left:auto;display:flex;gap:6px}
-.pfa button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:16px;line-height:1}
+.pfa button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:18px;line-height:1}
 .pfa button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media (hover:none){.pfa{display:none}}
 .pfs{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#cfd3db transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -205,7 +205,7 @@ section{margin-top:88px}
 .pfs.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .pfi{position:relative;flex:none;height:var(--pfh);display:block;overflow:hidden;border-radius:6px;background:var(--soft);scroll-snap-align:start}
 .pfi img,.pfi video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.pfp{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(20,22,28,.6);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
+.pfp{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(20,22,28,.6);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
 .pfv{display:flex;flex-direction:column;gap:16px}
 .pfv .pfi{width:min(100%,calc(80vh*var(--r,1.7778)));height:auto;scroll-snap-align:none}
 .pfv .pfi{cursor:pointer}
@@ -222,18 +222,18 @@ section{margin-top:88px}
 
 /* 작업과정 */
 .tabs{display:inline-flex;gap:4px;padding:3px;margin-bottom:24px;background:var(--soft);border-radius:99px}
-.tabs button{height:32px;padding:0 18px;border-radius:99px;font-size:13px;font-weight:700;color:var(--sub)}
+.tabs button{height:32px;padding:0 18px;border-radius:99px;font-size:16px;font-weight:700;color:var(--sub)}
 .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,22,28,.12)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}
 .st{position:relative;padding-top:14px;border-top:1px solid var(--line);min-height:96px;cursor:default}
-.st small{display:block;font-size:12px;color:var(--sub);font-weight:500}
-.st b{display:block;margin-top:6px;font-size:15px;font-weight:700;line-height:1.4}
+.st small{display:block;font-size:15px;color:var(--sub);font-weight:500}
+.st b{display:block;margin-top:6px;font-size:17px;font-weight:700;line-height:1.4}
 .st i{display:none}
-.st .sx{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--sub);display:none}
+.st .sx{margin:8px 0 0;font-size:15px;line-height:1.6;color:var(--sub);display:none}
 .st.on{border-top:2px solid var(--blue);margin-top:-1px}
 .st.on small,.st.on b{color:var(--blue)}
 .st.on .sx{display:block}
-.notes{list-style:none;margin:36px 0 0;padding:16px 20px;background:var(--soft);border-radius:8px;font-size:13px;line-height:1.7;color:var(--sub)}
+.notes{list-style:none;margin:36px 0 0;padding:16px 20px;background:var(--soft);border-radius:8px;font-size:16px;line-height:1.7;color:var(--sub)}
 .notes li{position:relative;padding-left:14px;margin-bottom:4px}
 .notes li:last-child{margin:0}
 .notes li:before{content:"";position:absolute;left:2px;top:.8em;width:4px;height:4px;border-radius:50%;background:var(--blue)}
@@ -242,35 +242,35 @@ section{margin-top:88px}
 .port{display:grid;grid-template-columns:168px 1fr;gap:20px;height:560px}
 .pl{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
 .pl button{flex:1 0 auto;text-align:left;padding:10px 14px;border-radius:8px;background:var(--soft)}
-.pl small{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
-.pl b{font-size:13px;font-weight:700}
+.pl small{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.pl b{font-size:16px;font-weight:700}
 .pl button.on{background:var(--ink);color:#fff}.pl button.on small{color:#aab2c5}
 .pl button:not(.on):hover{background:var(--blue-l)}
 .img{position:relative;overflow:hidden;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:zoom-in;touch-action:pan-y}
 .img img,.img video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:zoom-in}
-.ar{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(20,22,28,.18);font-size:20px;line-height:1;z-index:2}
+.ar{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(20,22,28,.18);font-size:23px;line-height:1;z-index:2}
 .ar.l{left:12px}.ar.r{right:12px}
-.cap{position:absolute;left:16px;bottom:44px;z-index:2;background:rgba(20,22,28,.72);color:#fff;padding:8px 12px;border-radius:6px;max-width:70%;font-size:12px;line-height:1.5}.cap b{display:block;font-size:13px}
+.cap{position:absolute;left:16px;bottom:44px;z-index:2;background:rgba(20,22,28,.72);color:#fff;padding:8px 12px;border-radius:6px;max-width:70%;font-size:15px;line-height:1.5}.cap b{display:block;font-size:16px}
 .dts{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px;z-index:2}
 .dts i{width:6px;height:6px;border-radius:50%;background:rgba(107,114,128,.4);cursor:pointer}
 .dts i.on{background:var(--blue);width:18px;border-radius:4px}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:20px}.bk.one{grid-template-columns:1fr}
 .bc{padding:24px;border:1px solid var(--line);border-radius:8px}
 .bk.one>.port+.bc{margin-top:20px}
-.bc h4{margin:0 0 12px;font-size:15px;font-weight:700}
-.bc p{margin:0 0 6px;font-size:13px;line-height:1.75}
-.bc p.n{color:var(--sub);font-size:12px}
+.bc h4{margin:0 0 12px;font-size:17px;font-weight:700}
+.bc p{margin:0 0 6px;font-size:16px;line-height:1.75}
+.bc p.n{color:var(--sub);font-size:15px}
 .bc p.s{font-weight:700;margin-top:12px}
 .bc p.i{position:relative;padding-left:14px}
 .bc p.i:before{content:"";position:absolute;left:2px;top:.8em;width:4px;height:4px;border-radius:50%;background:var(--blue)}
 .bc p.x:before{background:var(--red)}
 .bc p.i b{color:var(--blue)}
 .inc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.inc b{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
-.inc span{display:block;font-size:12px;line-height:1.65;color:var(--sub)}
-.tbl{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
-.tbl th{padding:10px;font-size:12px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--ink)}
+.inc b{display:block;font-size:16px;font-weight:700;margin-bottom:4px}
+.inc span{display:block;font-size:15px;line-height:1.65;color:var(--sub)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;text-align:center}
+.tbl th{padding:10px;font-size:15px;font-weight:700;color:var(--sub);border-bottom:1px solid var(--ink)}
 .tbl td{padding:10px;border-bottom:1px solid var(--line)}
 .tbl td:first-child,.tbl th:first-child{text-align:left;font-weight:700}
 .tbl td.q{color:var(--sub)}
@@ -278,64 +278,64 @@ section{margin-top:88px}
 
 /* 가격 */
 .price{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
-.evb{display:flex;gap:10px;align-items:baseline;padding:12px 16px;margin-bottom:12px;background:var(--blue-l);color:var(--blue);border-radius:8px;font-size:13px}
-.evb b{flex:none;font-size:11px}.evb em{font-style:normal;font-weight:700}
-.notice{margin:0 0 16px;font-size:12px;line-height:1.7;color:var(--sub)}
+.evb{display:flex;gap:10px;align-items:baseline;padding:12px 16px;margin-bottom:12px;background:var(--blue-l);color:var(--blue);border-radius:8px;font-size:16px}
+.evb b{flex:none;font-size:13px}.evb em{font-style:normal;font-weight:700}
+.notice{margin:0 0 16px;font-size:15px;line-height:1.7;color:var(--sub)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
 .pc{position:relative;text-align:left;padding:18px 18px 20px;border:1px solid var(--line);border-radius:8px;min-height:128px}
 .pc:after{content:"";position:absolute;right:16px;top:18px;width:16px;height:16px;border-radius:50%;border:1.5px solid #c4c9d4}
 .pc.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .pc.on:after{border:5px solid var(--blue)}
 .pc:not(.on):hover{border-color:var(--ink)}
-.pc b{display:block;font-size:14px;font-weight:700;padding-right:28px}
-.pc .tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:var(--blue);color:#fff;font-size:10px;font-style:normal;vertical-align:1px}
+.pc b{display:block;font-size:16px;font-weight:700;padding-right:28px}
+.pc .tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:var(--blue);color:#fff;font-size:12px;font-style:normal;vertical-align:1px}
 .pc strong{display:block;margin:10px 0 8px;font-size:22px;letter-spacing:-.03em;color:var(--blue)}
-.pc strong s{display:block;font-size:12px;font-weight:500;color:var(--sub);letter-spacing:0}
-.pc small{font-size:12px;color:var(--sub)}
+.pc strong s{display:block;font-size:15px;font-weight:500;color:var(--sub);letter-spacing:0}
+.pc small{font-size:15px;color:var(--sub)}
 .opts{border-top:1px solid var(--ink)}
-.oh{padding:14px 0 0}.oh h4{margin:0;font-size:15px;font-weight:700}.oh span{display:none}
-.od{margin:4px 0 8px;font-size:12px;line-height:1.7;color:var(--sub)}.od b{color:var(--blue)}
-.opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;cursor:pointer;font-size:14px}
+.oh{padding:14px 0 0}.oh h4{margin:0;font-size:17px;font-weight:700}.oh span{display:none}
+.od{margin:4px 0 8px;font-size:15px;line-height:1.7;color:var(--sub)}.od b{color:var(--blue)}
+.opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;cursor:pointer;font-size:16px}
 .opt b{flex:1;min-width:0;font-weight:500}
-.opt b em{display:block;font-style:normal;font-size:11px;color:var(--sub);margin-top:2px}
-.opt span{white-space:nowrap;min-width:90px;text-align:right;color:var(--sub);font-size:13px}
+.opt b em{display:block;font-style:normal;font-size:13px;color:var(--sub);margin-top:2px}
+.opt span{white-space:nowrap;min-width:90px;text-align:right;color:var(--sub);font-size:16px}
 .opt.on b,.opt.on span{color:var(--blue);font-weight:700}
 .opt.tg:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #c4c9d4;margin-right:2px}
 .opt.tg.on:before{border:5px solid var(--blue)}
 .opt:hover{background:var(--soft)}
 .stp{display:flex;align-items:center;gap:2px;flex:none;padding:2px;background:var(--soft);border-radius:99px}
-.stp button{width:24px;height:24px;border-radius:50%;background:#fff;font-size:15px;line-height:1;box-shadow:0 1px 2px rgba(20,22,28,.1)}
+.stp button{width:24px;height:24px;border-radius:50%;background:#fff;font-size:17px;line-height:1;box-shadow:0 1px 2px rgba(20,22,28,.1)}
 .stp button:hover{background:var(--blue);color:#fff}
-.stp output{min-width:26px;text-align:center;font-size:13px;font-weight:700}
+.stp output{min-width:26px;text-align:center;font-size:16px;font-weight:700}
 
 /* 견적 */
 .quote{position:sticky;top:24px;display:flex;flex-direction:column;padding:24px;border-radius:8px;background:var(--ink);color:#fff}
-.quote small{font-size:11px;color:#8fa9ff}
-.quote h3{margin:2px 0 12px;font-size:17px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;height:40px;font-size:13px;border-top:1px solid #2a2e39;color:#9aa1b2}
+.quote small{font-size:13px;color:#8fa9ff}
+.quote h3{margin:2px 0 12px;font-size:19px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;height:40px;font-size:16px;border-top:1px solid #2a2e39;color:#9aa1b2}
 .row b{color:#fff;font-weight:700}.row b.dc{color:#8fa9ff}
 .row.f{height:36px}.row b.v{max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;text-align:right}
 .ol{max-height:200px;overflow-y:auto}.ol:empty{display:none}
-.oi{display:flex;justify-content:space-between;gap:10px;padding:2px 0 2px 10px;font-size:12px;line-height:1.5;color:#9aa1b2}
+.oi{display:flex;justify-content:space-between;gap:10px;padding:2px 0 2px 10px;font-size:15px;line-height:1.5;color:#9aa1b2}
 .oi em{font-style:normal;color:#8fa9ff;margin-left:6px}.oi b{flex:none;color:#fff;font-weight:500}.oi.fx b{color:#8fa9ff}
 .tot{margin:auto 0 16px;padding-top:20px;text-align:right;border-top:1px solid #2a2e39}
 .tot small{display:block;color:#9aa1b2}
 .tot strong{font-size:28px;line-height:1.2;letter-spacing:-.03em}
-.copy{height:44px;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:700}
+.copy{height:44px;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;font-weight:700}
 .copy:hover{background:var(--blue-l)}
 
 /* 신청 폼 */
 .form{padding:0;border:0}
-.form label{display:block;margin:22px 0 4px;font-size:14px;font-weight:700}
-.form small{display:block;margin-bottom:8px;font-size:12px;color:var(--sub);line-height:1.6}
-.form textarea{width:100%;height:80px;padding:12px 14px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px}
+.form label{display:block;margin:22px 0 4px;font-size:16px;font-weight:700}
+.form small{display:block;margin-bottom:8px;font-size:15px;color:var(--sub);line-height:1.6}
+.form textarea{width:100%;height:80px;padding:12px 14px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:16px}
 .form textarea:focus{outline:0;border-color:var(--blue)}
-.upb{margin-top:10px;height:36px;padding:0 14px;border:1px dashed #c4c9d4;border-radius:8px;font-size:13px;font-weight:700;color:var(--blue)}
+.upb{margin-top:10px;height:36px;padding:0 14px;border:1px dashed #c4c9d4;border-radius:8px;font-size:16px;font-weight:700;color:var(--blue)}
 .upb:hover{background:var(--blue-l)}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.th{position:relative;width:80px;height:80px}.th img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-.th button{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(20,22,28,.7);color:#fff;font-size:12px;line-height:1}
-.send{width:100%;height:48px;margin-top:24px;border-radius:8px;background:var(--blue);color:#fff;font-size:15px;font-weight:700}
-.foot{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.8}
+.th button{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(20,22,28,.7);color:#fff;font-size:15px;line-height:1}
+.send{width:100%;height:48px;margin-top:24px;border-radius:8px;background:var(--blue);color:#fff;font-size:17px;font-weight:700}
+.foot{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--sub);line-height:1.8}
 .foot b{color:var(--blue);font-weight:500;margin-right:8px}
 
 /* 전체화면 보기 */
@@ -347,7 +347,7 @@ section{margin-top:88px}
 #lbx,.lbar{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;line-height:1;z-index:3}
 #lbx{top:calc(16px + env(safe-area-inset-top,0px));right:20px;width:40px;height:40px;font-size:24px}
 .lbar{top:50%;margin-top:-22px;width:44px;height:44px;font-size:26px}.lbar.l{left:20px}.lbar.r{right:20px}
-#lbn{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:13px}
+#lbn{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:16px}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -377,30 +377,22 @@ section{margin-top:64px}
 .mdi{grid-template-columns:minmax(0,1fr)}
 .mdp{border-right:0;border-bottom:1px solid var(--ink)}
 .mdt{padding:18px 16px}
-.mdt h3{font-size:20px}
+.mdt h3{font-size:23px}
 .mdt dl{margin-top:0}
 .opt{flex-wrap:wrap}
 .opt b{flex:1 1 60%}
 #applyslot .hd{margin-top:56px!important}
 }
-.trio{padding-top:32px}.trio>p{margin:0 0 14px;font-size:16px;font-weight:700}
-.trio ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.trio li{padding:24px 22px;border-radius:8px;background:var(--blue-l)}
-.trio li b{display:block;margin-bottom:6px;font-size:22px;line-height:1.3;color:var(--blue);letter-spacing:-.03em}.trio li span{display:block;font-size:13px;color:var(--ink)}
 .steps{list-style:none;margin:0;padding:0}
 .st{cursor:pointer}.st button{display:block;width:100%;text-align:left}
-.st em{display:block;font-style:normal;font-size:11px;color:var(--blue)}
+.st em{display:block;font-style:normal;font-size:13px;color:var(--blue)}
 .pick{display:flex;flex-wrap:wrap;gap:6px}
-#mood{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff}#mood:focus{border-color:var(--blue)}
-.ref{padding:18px 20px;border-radius:8px;background:var(--blue-l)}.ref b{display:block;font-size:18px;color:var(--blue)}.ref span{font-size:13px}
-.pick button{height:34px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;color:var(--sub)}
+#mood{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;color:var(--ink);background:#fff}#mood:focus{border-color:var(--blue)}
+.ref{padding:18px 20px;border-radius:8px;background:var(--blue-l)}.ref b{display:block;font-size:21px;color:var(--blue)}.ref span{font-size:16px}
+.pick button{height:34px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:16px;font-weight:700;color:var(--sub)}
 .pick [aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.form summary{margin:16px 0 8px;font-size:12px;color:var(--sub);cursor:pointer}
-@media (max-width:600px){.trio ol{grid-template-columns:1fr;gap:8px}.trio li{padding:18px}}
-.trio figure{position:relative;margin:0 0 14px;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#fff}
-.trio figure svg{display:block;width:100%;height:100%}
+.form summary{margin:16px 0 8px;font-size:15px;color:var(--sub);cursor:pointer}
 .ref{margin-top:16px}
-@media (max-width:600px){.trio figure{aspect-ratio:4/3}}
 .ty{visibility:hidden}.ty.in{visibility:visible}.hi mark.wait{background:transparent}
 .ty.cur{box-shadow:2px 0 0 var(--blue);animation:blink .8s step-end infinite}
 @keyframes blink{50%{box-shadow:2px 0 0 transparent}}
@@ -423,36 +415,36 @@ section{margin-top:64px}
 .hero .btns{grid-column:1;grid-row:3;justify-self:stretch;justify-content:center;margin:0;padding:0 0 40px}
 html[lang="en"] body{overflow-wrap:break-word}html[lang="en"] :is(h2,h3,p,li,span){text-wrap:pretty}
 html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-phrase}
-#fx b{display:block;margin-top:4px;font-size:18px;color:#8fa9ff}#fx span{display:block;font-size:11px;color:#9aa1b2}#fx a{color:inherit}
+#fx b{display:block;margin-top:4px;font-size:21px;color:#8fa9ff}#fx span{display:block;font-size:13px;color:#9aa1b2}#fx a{color:inherit}
 /* 신청자 확인: 카드 우측 상단 */
 .st em{position:absolute;top:14px;right:0;padding:1px 8px;border-radius:99px;background:var(--blue-l);font-weight:700;line-height:18px;white-space:nowrap}
-#age{width:100%;height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink);background:#fff}#age:focus{border-color:var(--blue)}
+#age{width:100%;height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;color:var(--ink);background:#fff}#age:focus{border-color:var(--blue)}
 /* 가격안내 간결하게 */
 .cards{margin-bottom:12px}.pc{min-height:0}.pc .tag,.pc small{display:none}
-.pinfo{list-style:none;margin:0 0 28px;padding:14px 0 0;border-top:1px solid var(--line);font-size:13px;line-height:1.7;word-break:keep-all}.pinfo li+li{margin-top:8px;color:var(--sub)}
+.pinfo{list-style:none;margin:0 0 28px;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px;line-height:1.7;word-break:keep-all}.pinfo li+li{margin-top:8px;color:var(--sub)}
 /* 가격안내 디자인 */
-#price .evb{display:inline-block;margin:0 0 14px;padding:6px 16px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:12px}
+#price .evb{display:inline-block;margin:0 0 14px;padding:6px 16px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:15px}
 #price .evb em{color:#9db5ff;font-style:normal;font-weight:700}
 #price .cards{gap:12px;margin-bottom:28px}
 #price .pc{padding:24px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
 #price .pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,22,28,.08)}
-#price .pc b{display:block;font-size:13px;color:var(--sub)}
+#price .pc b{display:block;font-size:16px;color:var(--sub)}
 #price .pc strong{display:block;margin-top:18px;font-size:28px;line-height:1.2;letter-spacing:-.04em;color:var(--ink)}
-#price .pc strong s{display:block;margin-bottom:2px;font-size:13px;font-weight:500;color:#a3a9b5}
+#price .pc strong s{display:block;margin-bottom:2px;font-size:16px;font-weight:500;color:#a3a9b5}
 #price .pc strong s::after{content:"30%";display:inline-block;margin-left:8px;color:var(--blue);font-weight:700;text-decoration:none}
 #price .pc.on{border-color:transparent;background:linear-gradient(135deg,#2762ff,#5b8bff);box-shadow:0 12px 28px rgba(39,98,255,.28)}
 #price .pc.on :is(b,strong){color:#fff}
 #price .pc.on s,#price .pc.on s::after{color:#dbe5ff}
 #price .pc.on::after{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 4px var(--blue)}
-#price .pinfo{padding:16px 20px;border:0;border-radius:14px;background:var(--soft);font-size:12px}
+#price .pinfo{padding:16px 20px;border:0;border-radius:14px;background:var(--soft);font-size:15px}
 #price .opts{padding:22px 22px 8px;border:1px solid var(--line);border-radius:18px}
 #price .quote{border-radius:18px}
 /* 선택한 요금제 포함 항목 */
 #incl{grid-column:1/-1;padding:18px 14px 12px;border-radius:18px;background:var(--blue-l);text-align:center}
 #incl ul{display:flex;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
-#incl li{flex:1;max-width:110px;font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.08s)}
+#incl li{flex:1;max-width:110px;font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.08s)}
 #incl svg{display:block;width:56px;height:56px;margin:0 auto 8px;padding:12px;border-radius:50%;background:#fff;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
-#incl p{margin:14px 0 0;font-size:11px;color:var(--sub)}
+#incl p{margin:14px 0 0;font-size:13px;color:var(--sub)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.6)}}
 @keyframes bob{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){#incl li,#incl svg{animation:none}}
@@ -465,7 +457,7 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 @media (prefers-reduced-motion:reduce){#incl{animation:none}}
 /* 작업 과정 그림: 카드를 누르면 나타나요 */
 .st .pic{display:none;height:104px;margin-top:8px;border-radius:14px;background:var(--blue-l)}
-.st.on .pic{display:block}
+.st.hv .pic{display:block}
 .st .pic svg{display:block;width:100%;height:100%;padding:4px}
 .pic .w{fill:#fff;stroke:#1f2747;stroke-width:2;stroke-linejoin:round}.pic .b{fill:#2762ff}.pic .s{fill:#ffe3d3;stroke:#1f2747;stroke-width:2}.pic .y{fill:#ffd45c;stroke:#1f2747;stroke-width:2}
 .pic .l{fill:none;stroke:#1f2747;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pic .c{fill:none;stroke:#2762ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -483,7 +475,7 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 .pic .c.rig{stroke-width:2}
 @keyframes sway{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 @keyframes blinkeye{45%,55%{transform:scaleY(.1)}}
-.st.on .pic .a-draw{animation:draw 2s ease infinite}.st.on .pic .a-write{animation:write 1s ease-in-out infinite}.st.on .pic .a-drop{animation:drop 1.8s ease infinite}.st.on .pic .a-left{animation:left 2s ease infinite}.st.on .pic .a-right{animation:right 2s ease infinite}.st.on .pic .a-stamp{animation:stamp 1.8s ease infinite}.st.on .pic .a-paint{transform-origin:bottom;animation:paint 2s ease infinite}.st.on .pic .a-up{animation:up 2s ease infinite}.st.on .pic .a-down{animation:down 2s ease infinite}.st.on .pic .a-blink{animation:blinkeye 1.6s ease infinite}.st.on .pic .a-sway{animation:sway 2s ease-in-out infinite}
+.st.hv .pic .a-draw{animation:draw 2s ease infinite}.st.hv .pic .a-write{animation:write 1s ease-in-out infinite}.st.hv .pic .a-drop{animation:drop 1.8s ease infinite}.st.hv .pic .a-left{animation:left 2s ease infinite}.st.hv .pic .a-right{animation:right 2s ease infinite}.st.hv .pic .a-stamp{animation:stamp 1.8s ease infinite}.st.hv .pic .a-paint{transform-origin:bottom;animation:paint 2s ease infinite}.st.hv .pic .a-up{animation:up 2s ease infinite}.st.hv .pic .a-down{animation:down 2s ease infinite}.st.hv .pic .a-blink{animation:blinkeye 1.6s ease infinite}.st.hv .pic .a-sway{animation:sway 2s ease-in-out infinite}
 @media (hover:hover){.st{min-height:210px}}
 @media (prefers-reduced-motion:reduce){.pic *{animation:none!important}}
 /* 버튼을 누를 때만 쏙 */
@@ -500,8 +492,8 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 /* 포트폴리오: 분류별 구역 + 작은 카드 */
 #sc{margin-bottom:56px}
 .pf{gap:56px}
-.pfsec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 16px;font-size:20px;font-weight:800}
-.pfsec h3 em{font-style:normal;font-weight:700;font-size:13px;color:var(--blue)}
+.pfsec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 16px;font-size:23px;font-weight:800}
+.pfsec h3 em{font-style:normal;font-weight:700;font-size:16px;color:var(--blue)}
 .pfsec.live{background:#171b2e;color:#fff;border-radius:24px;padding:28px}
 .pfsec.live h3 em{color:#9db4ff}
 .pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -512,20 +504,20 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 .pfgrid.tall .pfi{aspect-ratio:1/2}
 .pfgrid.tall .pfi img,.pfgrid.tall .pfi video{object-fit:contain}
 .pfgrid .pfi img,.pfgrid .pfi video{position:absolute;inset:0;object-fit:cover}
-.pfmore{display:block;margin:20px auto 0;padding:9px 24px;border:1px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;opacity:.7}
+.pfmore{display:block;margin:20px auto 0;padding:9px 24px;border:1px solid currentColor;border-radius:999px;font-size:16px;font-weight:700;opacity:.7}
 .pfmore:hover{opacity:1}
-@media (max-width:700px){.pf{gap:40px}.pfgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pfgrid.tall{grid-template-columns:repeat(3,minmax(0,1fr))}.pfgrid .pfi{border-radius:8px}.pfsec.live{padding:18px 10px;border-radius:16px}.pfsec h3{font-size:17px}#sc{margin-bottom:40px}}
+@media (max-width:700px){.pf{gap:40px}.pfgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pfgrid.tall{grid-template-columns:repeat(3,minmax(0,1fr))}.pfgrid .pfi{border-radius:8px}.pfsec.live{padding:18px 10px;border-radius:16px}.pfsec h3{font-size:19px}#sc{margin-bottom:40px}}
 /* 예약 슬롯: 빛나는 줄 */
 .sl-r ul#slotul{display:flex;flex-direction:column;gap:10px;border:0}
 .sl-r ul#slotul li{display:block;height:auto;border:0}
 .slc{--x:50%;--y:50%;display:flex;align-items:center;width:100%;height:68px;padding:0 26px;border:1px solid transparent;border-radius:99px;background:var(--soft);text-align:left;transition:border-color .25s,box-shadow .25s,transform .25s}
 .slc.ok{background:var(--blue-l)}
 .slc.ok:hover,.slc.ok:focus-visible{border-color:var(--blue);transform:translateY(-2px)}
-.sl-r .slc b{width:72px;font-size:17px}
+.sl-r .slc b{width:72px;font-size:19px}
 .sl-r .slc .sds{display:flex;gap:10px;flex:1}
 .sl-r .slc .sds .sd{width:30px;height:30px;border-width:2px}
 .slc.ok .sd:not(.f){animation:slglow 2.2s ease-in-out infinite}
-.sl-r .slc em{font-size:13px;font-style:normal;color:var(--sub)}
+.sl-r .slc em{font-size:16px;font-style:normal;color:var(--sub)}
 .sl-r .slc.ok em{color:var(--blue);font-weight:700}
 .slc:disabled{cursor:default}
 .slc:disabled b{color:#a3a9b5}
@@ -545,9 +537,161 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 .bc:has(#rinc) h4{display:none}
 #rinc{gap:10px}
 #rinc>div{padding:20px;border-radius:20px;background:var(--soft)}
-#rinc b{margin-bottom:8px;font-size:15px;color:var(--blue)}
-#rinc span{font-size:13px;color:var(--ink)}
-@media (max-width:700px){#rl button{padding:9px 12px}#rl b{font-size:12px}.port #rimg{border-radius:14px}#rinc{grid-template-columns:repeat(2,minmax(0,1fr))}#rinc>div{padding:14px;border-radius:14px}}
+#rinc b{margin-bottom:8px;font-size:17px;color:var(--blue)}
+#rinc span{font-size:16px;color:var(--ink)}
+@media (max-width:700px){#rl button{padding:9px 12px}#rl b{font-size:15px}.port #rimg{border-radius:14px}#rinc{grid-template-columns:repeat(2,minmax(0,1fr))}#rinc>div{padding:14px;border-radius:14px}}
+
+.trio{padding-top:72px}
+.trio header{margin-bottom:28px}
+.trio h2{margin:0 0 8px;font-size:32px;line-height:1.3;letter-spacing:-.035em;word-break:keep-all}
+.trio header p{margin:0;font-size:18px;color:var(--sub);word-break:keep-all}
+.trio ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.trio li{padding:28px 24px 30px 0}
+.trio li+li{padding-left:24px;border-left:1px solid var(--line)}
+.trio i{display:block;width:52px;height:52px;margin-bottom:28px;color:var(--ink)}
+.trio svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trio svg .n{fill:var(--bg);stroke:var(--blue)}
+.trio b{display:block;margin-bottom:6px;font-size:22px;line-height:1.35}
+.trio li span{display:block;font-size:16px;color:var(--sub);word-break:keep-all}
+@media (max-width:700px){
+.trio{padding-top:56px}.trio h2{font-size:27px}.trio header p{font-size:17px}
+.trio ol{grid-template-columns:minmax(0,1fr)}
+.trio li,.trio li+li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:22px 0;border-left:0}
+.trio li+li{border-top:1px solid var(--line)}
+.trio i{width:44px;height:44px;margin:0}
+}
+/* 제목과 모바일 최적화 */
+.hd h2{font-size:26px}
+@media (max-width:900px){
+.hd h2{font-size:23px}
+input,select,textarea,#mood{font-size:16px!important}
+.pick button,#l2tabs button,#l2ex button,.copy,#rl button{min-height:44px}
+.pick{gap:8px}
+.mdt dl,.opt,.ref,.quote{min-width:0;overflow-wrap:anywhere}
+.steps{grid-template-columns:minmax(0,1fr)}
+#l2box{height:min(560px,70svh)!important}
+}
+
+/* 줄바꿈 */
+html:not([lang="ja"]) body{word-break:keep-all;overflow-wrap:break-word}
+h2,h3,.trio header p,.sl-l p{text-wrap:balance}
+p,li span{text-wrap:pretty}
+/* 예약 현황: 좌측 안내를 마지막 달 칸 아래선에 맞춤 */
+@media (min-width:901px){
+.sl{align-items:stretch;margin-bottom:40px}
+.sl-l{display:flex;flex-direction:column;justify-content:flex-end}
+.sl-l p{margin-bottom:-.35em}
+.sl-r{position:relative;align-self:start}
+.sl-l{align-self:stretch}
+.sl-r .sl-n{position:absolute;top:100%;right:0}
+}
+
+/* 작업과정 탭: 리깅 목록 탭과 같은 모양 */
+#tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-bottom:24px;background:none;border-radius:0}
+#tabs button{flex:1 1 auto;height:auto;min-height:44px;padding:12px 18px;border-radius:99px;background:var(--soft);box-shadow:none;color:var(--ink);text-align:center;white-space:nowrap}
+#tabs button.on{background:var(--blue);color:#fff;box-shadow:none}
+@media (max-width:700px){#tabs button{padding:9px 12px;font-size:15px}}
+/* 작업과정: 왼쪽 단계 이름, 오른쪽 2열 카드 */
+#steps{display:block}
+#steps .wfg{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--ink)}
+#steps .wfg h3{margin:0;font-size:22px;line-height:1.4}
+#steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
+#steps .st{min-height:0;margin:0;padding:0;border:0;cursor:auto}
+#steps .st>div{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;align-content:start}
+#steps .st>div>*{grid-column:2;justify-self:start}
+#steps .st .pic{display:block;grid-column:1;grid-row:1/5;justify-self:stretch;align-self:start;height:104px;margin:0}
+#steps small{grid-row:1;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+#steps b{grid-row:2;margin:2px 0 0;font-size:19px;line-height:1.4;color:var(--ink)}
+#steps .sx{display:block;grid-row:3;margin:6px 0 0;font-size:16px;line-height:1.65;color:var(--sub)}
+#steps em{position:static;grid-row:1;grid-column:2;justify-self:start;margin-left:32px;padding:0 10px;border-radius:99px;background:var(--blue-l);font-size:13px;line-height:22px}
+@media (max-width:900px){
+#steps .wfg{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 0}
+#steps ol{grid-template-columns:minmax(0,1fr);gap:24px}
+#steps .st>div{grid-template-columns:88px minmax(0,1fr);column-gap:14px}
+#steps .st .pic{height:72px}
+}
+@media (max-width:900px){.bk.one,.bk{grid-template-columns:minmax(0,1fr)!important}.bk>*,.bc{min-width:0;max-width:100%}.bc p,.bc h4{white-space:normal;overflow-wrap:anywhere}}
+/* 작업과정 여백 */
+#steps .wfg{grid-template-columns:150px minmax(0,1fr);padding:48px 0}
+#steps ol{gap:52px 40px}
+#steps .st>div{grid-template-columns:112px minmax(0,1fr);column-gap:22px}
+#steps .st .pic{height:96px}
+#steps b{margin-top:10px}
+#steps .sx{margin-top:14px;text-wrap:balance;line-height:1.85;letter-spacing:0}
+@media (max-width:900px){
+#steps .wfg{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0}
+#steps ol{grid-template-columns:minmax(0,1fr);gap:40px}
+#steps .st>div{grid-template-columns:76px minmax(0,1fr);column-gap:18px}
+#steps .st .pic{height:68px}
+#steps b{margin-top:8px}
+#steps .sx{margin-top:12px;line-height:1.8}
+}
+/* 픽토그램 인터랙션 */
+.trio svg,.trio svg *{transform-origin:center;transform-box:view-box}
+.trio i{transition:color .2s}
+.trio li.go i{color:var(--blue)}
+.trio li.go svg :is(path,circle){stroke-dasharray:1;animation:icdraw 1s ease both}
+.trio li:nth-child(1).go svg{animation:icpen 1.2s .7s ease-in-out infinite}
+.trio li:nth-child(2).go path:nth-of-type(1){animation:icdraw 1s ease both,icup 1.2s .8s ease-in-out infinite}
+.trio li:nth-child(2).go path:nth-of-type(3){animation:icdraw 1s ease both,icdown 1.2s .8s ease-in-out infinite}
+.trio li:nth-child(3).go svg{animation:icwarp 1.4s .7s ease-in-out infinite}
+@keyframes icdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes icpen{30%{transform:rotate(-12deg)}70%{transform:rotate(10deg)}}
+@keyframes icup{50%{transform:translateY(-4px)}}
+@keyframes icdown{50%{transform:translateY(4px)}}
+@keyframes icwarp{30%{transform:skewX(-9deg)}70%{transform:skewX(9deg)}}
+#steps .pic{transition:transform .25s}
+@media (hover:hover){#steps .st:hover .pic{transform:translateY(-4px)}}
+/* 가격안내 · 신청양식 */
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cards #incl{order:5;grid-column:1/-1;margin:0;border-radius:16px}
+#cards #incl::before,#cards #incl::after{display:none}
+#price .opts{margin-top:48px;padding:20px 0 0;border:0;border-top:1px solid var(--ink);border-radius:0;background:none;box-shadow:none}
+#price .opts .oh{font-size:22px}
+#opts .opt{padding-left:0;padding-right:0}
+#price .bc.form{padding:0;border:0;background:none;box-shadow:none}
+#price .bc.form>label{display:block;margin:28px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-size:18px;font-weight:700;line-height:1.5}
+#price .bc.form>label:first-child{margin-top:0;padding-top:0;border-top:0}
+#price .bc.form>small{display:block;margin:0 0 10px;line-height:1.6}
+#price .bc.form>input,#price .bc.form>textarea{box-sizing:border-box;width:100%}
+#price .bc.form>input{margin-top:10px}
+#price .bc.form>.ref{margin-top:32px}
+#price .pick button{height:auto;min-height:40px;padding:0 14px}
+#qbar{display:none}
+@media (max-width:900px){
+#cards{gap:8px}
+#cards .pc{padding:16px 14px;min-width:0}
+#cards .pc strong{font-size:22px}
+#opts .opt:not(.tg){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding-top:14px;padding-bottom:14px}
+#opts .opt:not(.tg)>b{grid-column:1/-1}
+#opts .opt:not(.tg)>.stp{justify-self:end}
+#qbar.show{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;font-size:15px;border:0;width:100%}
+#qbar b{font-size:21px}
+}
+/* 신청양식: 3단계 카드 */
+#price .bc.form{padding:0;border:0;border-radius:24px;background:var(--bg);box-shadow:0 12px 40px rgba(31,42,85,.12);overflow:hidden}
+.fnav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink)}
+.fnav button{min-height:64px;padding:10px 6px;border-bottom:4px solid transparent;color:#aab0bf;font-size:16px;font-weight:700;line-height:1.35}
+.fnav button[aria-current="step"]{color:#fff;border-bottom-color:var(--blue)}
+.fpane{padding:32px 28px 8px}.fpane[hidden]{display:none}
+.fpane>label{display:block;margin:32px 0 12px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.fpane>label:first-child{margin-top:0}
+.fpane>small{display:block;margin:-4px 0 12px;color:var(--sub);line-height:1.6}
+#price .fpane .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+#price .fpane .pick button{height:52px;padding:0 6px;border:2px solid transparent;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700}
+#price .fpane .pick button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.fpane>input,.fpane>textarea,#price .fpane #mood{display:block;box-sizing:border-box;width:100%;margin-top:10px;padding:14px 16px;border:2px solid transparent;border-radius:14px;background:var(--soft);font-family:inherit;outline:0}
+.fpane>input,#price .fpane #mood{height:52px}
+.fpane>textarea{min-height:130px;line-height:1.7;resize:vertical}
+.fpane>:is(input,textarea):focus{border-color:var(--blue);background:var(--bg)}
+.fpane>.ref{margin-top:28px;border-radius:14px}
+.fpane>details{margin-top:8px}
+#price .fpane>input{height:52px;border:2px solid transparent!important;border-radius:14px!important;background:var(--soft)!important}#price .fpane>input:focus{border-color:var(--blue)!important;background:var(--bg)!important}
+.fbtm{display:flex;gap:10px;padding:24px 28px 28px}
+.fbtm button{flex:1;height:52px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:700}
+.fbtm button.nx{flex:2;background:var(--blue);color:#fff}
+.fbtm button[hidden]{display:none}
+@media (max-width:900px){.fpane{padding:24px 16px 4px}.fbtm{padding:20px 16px}.fnav button{font-size:15px}}
 </style>
 </head>
 <body>
@@ -557,12 +701,11 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 <div class="hi"><p data-en="Hello," data-ja="こんにちは、">안녕하세요,</p><p data-en="I&#39;m <mark>Goul</mark>.<br>I handle <b>character design,<br>illustration and rigging</b>." data-ja="<b>キャラデザ・イラスト・リギング</b>まで<br>すべて手がける<br><mark>Goulです</mark>"><b>캐릭터 디자인, 일러스트, 리깅</b>까지<br>전부 작업하는 <mark>구울입니다</mark></p><small>ILLUSTRATOR X RIGGER</small></div>
 <div class="cw" aria-hidden="true"><img class="char" alt="" width="645" height="640" decoding="async" src="assets/hero.webp"></div>
 </header>
-<div class="trio"><p data-en="All three in one place, no need to find separate artists." data-ja="3つすべて一人で対応。別々に依頼先を探す必要はありません。">작가를 따로 구할 필요 없이, 세 가지를 한 곳에서 맡길 수 있어요.</p><ol><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g fill="none" stroke="#5b6480" stroke-width="2" stroke-linecap="round"><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58zM50 108C42 45 70 28 100 28s58 17 50 80M62 86q30-8 46-34 8 26 30 34M82 136v11l-24 18v20M118 136v11l24 18v20M80 91q6-6 12 0M108 91q6-6 12 0M93 113q7 5 14 0"/><path d="M100 36v112M66 94h68" stroke-dasharray="3 5" opacity=".5"/></g><path d="M150 150l28-40 10 7-28 40-13 7z" fill="#2762ff"/><g fill="#5b7cff"><circle cx="22" cy="40" r="9"/><circle cx="22" cy="65" r="9" fill="#ffe3d3"/><circle cx="22" cy="90" r="9" fill="#1f2a55"/></g></svg></figure><b data-en="Character design" data-ja="キャラクターデザイン">캐릭터 디자인</b><span data-en="Start from just the mood you want" data-ja="イメージだけでも一から一緒に作ります">원하는 느낌만 있어도 처음부터 함께 잡아요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><path d="M30 40l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM170 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#2762ff"/></svg></figure><b data-en="Illustration" data-ja="イラスト">일러스트</b><span data-en="The approved design, fully painted" data-ja="決まったデザインを仕上げます">확정한 디자인을 완성도 있게 그려요</span></li><li><figure><svg viewBox="0 0 200 190" aria-hidden="true"><style>.sw{animation:sw 3s ease-in-out infinite;transform-origin:100px 150px}@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}</style><g class="sw"><g transform="translate(0 0)" opacity="1"><path d="M50 108C42 45 70 28 100 28s58 17 50 80l-10 22H60z" fill="#5b7cff"/><path d="M82 125h36v22l24 18v25H58v-25l24-18z" fill="#fff"/><path d="M64 80q0-36 36-36t36 36q0 44-36 58-36-14-36-58z" fill="#ffe3d3"/><path d="M62 86q-2-46 38-46t38 46q-22-6-30-30-14 24-46 30z" fill="#5b7cff"/><g fill="#1f2a55"><ellipse cx="85" cy="92" rx="5" ry="8"/><ellipse cx="115" cy="92" rx="5" ry="8"/></g><g fill="#fff"><circle cx="87" cy="88" r="2"/><circle cx="117" cy="88" r="2"/></g><g fill="#ff9d9d" opacity=".6"><ellipse cx="76" cy="106" rx="7" ry="4"/><ellipse cx="124" cy="106" rx="7" ry="4"/></g><path d="M93 113q7 6 14 0" fill="none" stroke="#1f2a55" stroke-width="2" stroke-linecap="round"/></g><g stroke="#2762ff" fill="none" opacity=".8"><path d="M64 70L100 44l36 26-8 44-28 24-28-24zM64 70l36 24 36-24M72 114l28-20 28 20M100 44v94"/></g><g fill="#fff" stroke="#2762ff" stroke-width="2"><circle cx="64" cy="70" r="3"/><circle cx="100" cy="44" r="3"/><circle cx="136" cy="70" r="3"/><circle cx="128" cy="114" r="3"/><circle cx="100" cy="138" r="3"/><circle cx="72" cy="114" r="3"/><circle cx="100" cy="94" r="3"/></g></g></svg></figure><b data-en="Rigging" data-ja="リギング">리깅</b><span data-en="A moving Live2D model" data-ja="Live2Dで動くモデルにします">Live2D로 움직이는 모델까지 만들어요</span></li></ol></div>
+<div class="trio"><header><h2 data-en="From design to rigging, in one go" data-ja="デザインからリギングまで一括で">디자인부터 리깅까지, 한 번에</h2><p data-en="One artist handles every stage, so the art and the motion stay consistent." data-ja="一人の作家が続けて担当するので、絵柄と動きがぶれません。">한 명의 작가가 이어서 작업해<br>그림체와 움직임이 어긋나지 않아요.</p></header><ol><li><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l12 20-7 11H19l-7-11zM24 6v18"/><circle cx="24" cy="27" r="3"/><path d="M17 42h14"/></svg></i><div><b data-en="Character design" data-ja="キャラクターデザイン">캐릭터 디자인</b><span data-en="Start from just the mood you want" data-ja="イメージだけでも一から一緒に作ります">원하는 분위기만 알려주셔도 처음부터 함께 잡아요</span></div></li><li><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 32l18 9 18-9"/></svg></i><div><b data-en="Illustration" data-ja="イラスト">일러스트</b><span data-en="The approved design, fully painted" data-ja="決まったデザインを仕上げます">확정한 디자인을 완성도 있게 그려요</span></div></li><li><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 11q14-7 28 0v26q-14 7-28 0zM24 7.5v33M10 24q14-7 28 0"/><g class="n"><circle cx="10" cy="11" r="3"/><circle cx="38" cy="11" r="3"/><circle cx="24" cy="20.5" r="3"/><circle cx="10" cy="37" r="3"/><circle cx="38" cy="37" r="3"/></g></svg></i><div><b data-en="Live2D rigging" data-ja="Live2Dリギング">Live2D 리깅</b><span data-en="A moving Live2D model" data-ja="Live2Dで動くモデルにします">자연스럽게 움직이는 모델까지 만들어요</span></div></li></ol></div>
 
 <section><div class="hd" data-n="0"><h2><sup>01</sup><bdi data-en="Booking Slots" data-ja="予約スロット状況">예약 슬롯 현황</bdi></h2><span>SLOTS</span></div>
 <div class="sl">
-<div class="sl-l"><h3 data-en="Availability" data-ja="空き状況のご案内">현황 안내</h3>
-<div class="sl-lg"><span><i class="sd"></i><bdi data-en="Available" data-ja="予約可能">예약가능</bdi></span><span><i class="sd f"></i><bdi data-en="Booked" data-ja="受付終了">예약마감</bdi></span></div>
+<div class="sl-l"><div class="sl-lg"><span><i class="sd"></i><bdi data-en="Available" data-ja="予約可能">예약가능</bdi></span><span><i class="sd f"></i><bdi data-en="Booked" data-ja="受付終了">예약마감</bdi></span></div>
 <p data-en="Check current availability here.<br>Please look at open dates before inquiring." data-ja="現在の予約状況をご確認いただけます。<br>お問い合わせの前に、空いている日程をご確認ください。">현재의 예약 현황을 확인하실 수 있습니다.<br>문의하시기 전에 가능한 일정부터 살펴봐 주세요.</p></div>
 <div class="sl-r"><ul id="slotul"></ul><p class="sl-n" data-en="* Availability may change at any time." data-ja="※ 予約状況は随時変更される場合があります。">* 예약 현황은 수시로 바뀔 수 있습니다.</p></div>
 </div></section>
@@ -644,7 +787,7 @@ const EN={
 /* 리깅 */
 '얼굴 XY축':'Face X/Y Axis','얼굴 Z축':'Face Z Axis','몸 XYZ축':'Body XYZ Axes','얼굴 페이셜':'Facial Rigging','기본 표정 4종':'4 Basic Expressions','물리효과':'Physics',
 '최대 45도까지 움직일 수 있습니다.':'Can move up to 45 degrees.',
-'눈썹 상하 이동 · 변형 (화남 / 슬픔)<br>눈 깜빡임 · 눈 미소<br>입 모양 12점':'Eyebrow up/down · shape (angry / sad)<br>Eye blink · eye smile<br>12 mouth shapes',
+'눈썹 상하 이동 · 변형<br>눈 깜빡임 · 눈 미소<br>입 모양 12점':'Eyebrow up/down · shape<br>Eye blink · eye smile<br>12 mouth shapes',
 '발그레 / 정색<br>하트눈 / 반짝눈':'Blush / Deadpan<br>Heart eyes / Sparkle eyes',
 '머리카락 / 눈(표정) / 의상<br>가슴 / 장식 / 호흡':'Hair / Eyes (expression) / Outfit<br>Chest / Accessories / Breathing',
 '얼굴/몸 XYZ축':'Face/Body XYZ Axes',
@@ -652,7 +795,7 @@ const EN={
 '전신 일러스트 + 리깅':'Full-body Illustration + Rigging','흉상 일러스트 + 리깅':'Bust-up Illustration + Rigging','전신 일러스트':'Full-body Illustration','흉상 일러스트':'Bust-up Illustration',
 '캐릭터 디자인 포함 + 기본 표정 4종 제작 + 리깅 포함 +VBridger':'Character design included + 4 basic expressions + rigging included + VBridger',
 '캐릭터 디자인 포함 + 기본 표정 4종 제작':'Character design included + 4 basic expressions',
-'<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.<br>리깅 작업이 포함된 요금제 기준으로 추가 옵션 금액이 적용됩니다. 디자인 난이도에 따라 금액이 달라질 수 있으며, 추가 옵션은 할인 대상이 아닙니다.':'<b>Prices shown are for \"Illustration + Rigging\".</b><br>Add-on prices apply to plans that include rigging. Prices may vary with design difficulty, and add-ons are not eligible for the discount.',
+'<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.':'<b>Prices shown are for \"Illustration + Rigging\".</b>',
 /* 추가 옵션 */
 '추가 디자인 시안 (러프 기준)':'Extra design draft (rough)','추가 표정 (기본 표정 제외)':'Extra expression (excl. basics)','베이스 바디 추가':'Extra base body','신의상 추가':'New outfit','신헤어 추가':'New hairstyle','팔/손 포즈 추가':'Extra arm/hand pose','복잡한 장식/디자인':'Complex accessories/design','삼면도':'Three-view sheet','비대칭 포즈 및 디자인':'Asymmetric pose & design','혀':'Tongue','ON/OFF 의상':'ON/OFF outfit','장식 및 소품':'Accessories & props','눈동자 움직임 추가':'Extra eye movement',
 '데뷔 이후 비공개':'Keep private after debut','데뷔 후 6개월 기준':'Based on 6 months after debut',
@@ -693,7 +836,7 @@ const EN={
 '얼굴 작업이 완료된 후에는 환불이 불가합니다.':'No refunds once face work is complete.',
 '환불 금액은 실제 결제 금액을 기준으로 하며, 리깅 금액은 일러스트 + 리깅 금액에서 같은 범위의 일러스트 단독 금액을 뺀 금액입니다.':'Refunds are based on the actual amount paid. The rigging fee is the Illustration + Rigging price minus the Illustration-only price of the same scope.'
 };
-const JA={'캐릭터 일러스트':'キャラクターイラスト','Live2D 리깅':'Live2D リギング','Live2D 쇼케이스':'Live2D ショーケース','디자인':'デザイン','등록된 포트폴리오가 없습니다.':'登録されたポートフォリオはまだありません。','예약 가능':'予約可能','마감':'受付終了','문의 · 신청':'お問い合わせ・お申し込み','결제':'お支払い','디자인 · 스케치':'デザイン・スケッチ','1차 컨펌':'1回目の確認','채색 · 완성':'彩色・仕上げ','2차 컨펌':'2回目の確認','파츠 분리 · 추가 제작':'パーツ分け・追加制作','최종본 전달':'最終データのお渡し','파츠 분리 · 리깅':'パーツ分け・リギング','얼굴 작업':'顔のリギング','3차 컨펌':'3回目の確認','완성':'完成','4차 컨펌':'4回目の確認','신청 양식과 참고 이미지로 가능 여부와 일정을 안내드려요.':'申込フォームと参考画像をもとに、可否とスケジュールをご案内します。','견적과 일정을 확인하신 뒤 결제를 진행해요.':'お見積りとスケジュールをご確認いただいた後、お支払いに進みます。','캐릭터 디자인과 러프 스케치를 먼저 잡아요.':'キャラクターデザインとラフスケッチを先に作成します。','스케치를 확인하고 수정 사항을 알려 주세요.':'スケッチをご確認のうえ、修正点をお知らせください。','확정된 스케치로 채색과 마무리를 진행해요.':'確定したスケッチで彩色と仕上げを行います。','완성본을 확인하고 수정 사항을 알려 주세요.':'完成イラストをご確認のうえ、修正点をお知らせください。','파츠를 분리하고 기본 표정 등 추가분을 제작해요.':'パーツを分け、基本表情などの追加分を制作します。','최종 파일을 전달드리고 작업을 마무리해요.':'最終ファイルをお渡しして、作業を終了します。','Live2D용으로 파츠를 분리하고 리깅을 진행해요.':'Live2D用にパーツを分け、リギングを行います。','표정과 얼굴 움직임을 세팅해요.':'表情と顔の動きを設定します。','움직임을 확인하고 수정 사항을 알려 주세요.':'動きをご確認のうえ、修正点をお知らせください。','수정 사항을 반영해 모델을 마무리해요.':'修正を反映してモデルを仕上げます。','최종 확인 후 마지막 수정 사항을 알려 주세요.':'最終確認後、最後の修正点をお知らせください。','얼굴 XY축':'顔 XY軸','얼굴 Z축':'顔 Z軸','몸 XYZ축':'体 XYZ軸','얼굴 페이셜':'顔のフェイシャル','기본 표정 4종':'基本表情 4種','물리효과':'物理演算','최대 45도까지 움직일 수 있습니다.':'最大45度まで動かせます。','눈썹 상하 이동 · 변형 (화남 / 슬픔)<br>눈 깜빡임 · 눈 미소<br>입 모양 12점':'眉の上下移動・変形（怒り／悲しみ）<br>まばたき・笑い目<br>口形 12点','발그레 / 정색<br>하트눈 / 반짝눈':'頬染め／真顔<br>ハート目／キラキラ目','머리카락 / 눈(표정) / 의상<br>가슴 / 장식 / 호흡':'髪／目（表情）／衣装<br>胸／装飾／呼吸','얼굴/몸 XYZ축':'顔・体 XYZ軸','전신 일러스트 + 리깅':'全身イラスト + リギング','흉상 일러스트 + 리깅':'バストアップイラスト + リギング','전신 일러스트':'全身イラスト','흉상 일러스트':'バストアップイラスト','캐릭터 디자인 포함 + 기본 표정 4종 제작 + 리깅 포함 +VBridger':'キャラクターデザイン込み + 基本表情4種制作 + リギング込み + VBridger','캐릭터 디자인 포함 + 기본 표정 4종 제작':'キャラクターデザイン込み + 基本表情4種制作','<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.<br>리깅 작업이 포함된 요금제 기준으로 추가 옵션 금액이 적용됩니다. 디자인 난이도에 따라 금액이 달라질 수 있으며, 추가 옵션은 할인 대상이 아닙니다.':'<b>現在は「イラスト + リギング」基準の金額を表示しています。</b><br>リギング込みのプランを基準に、追加オプションの金額が適用されます。デザインの難易度によって金額が変わる場合があり、追加オプションは割引の対象外です。','추가 디자인 시안 (러프 기준)':'追加デザイン案（ラフ基準）','추가 표정 (기본 표정 제외)':'追加表情（基本表情を除く）','베이스 바디 추가':'ベースボディ追加','신의상 추가':'新衣装追加','신헤어 추가':'新ヘアスタイル追加','팔/손 포즈 추가':'腕・手のポーズ追加','복잡한 장식/디자인':'複雑な装飾・デザイン','삼면도':'三面図','비대칭 포즈 및 디자인':'非対称のポーズ・デザイン','혀':'舌','ON/OFF 의상':'ON/OFF衣装','장식 및 소품':'装飾・小物','눈동자 움직임 추가':'瞳の動き追加','데뷔 이후 비공개':'デビュー後も非公開','데뷔 후 6개월 기준':'デビュー後6か月基準','빠른 마감 (별도 협의)':'特急対応（要相談）','별도 협의':'要相談','양식 복사':'フォームをコピー','복사됨':'コピーしました','복사 실패 · 직접 선택해 주세요':'コピーに失敗しました・手動で選択してください','닫기':'閉じる','더보기':'もっと見る','전체':'すべて','이전':'前へ','다음':'次へ','수량 감소':'数量を減らす','수량 증가':'数量を増やす','사용 범위':'使用範囲','저작권 · 작업물 공개':'著作権・作品の公開','환불 안내':'返金について','방송용 의뢰 기본 포함 사항':'配信用ご依頼に基本で含まれる内容','치지직·SOOP 등 방송 플랫폼 내 방송 송출 가능':'CHZZK・SOOPなどの配信プラットフォームでの配信が可能','방송용 일러스트(프로필 이미지 등)와 팬아트 제작 가능':'配信用イラスト（プロフィール画像など）やファンアートの制作が可能','방송에 쓰는 표·시트 제작을 위한 2차 가공 가능':'配信で使う表・シートの制作のための二次加工が可能','원본의 특징을 크게 바꾸는 과도한 수정은 불가':'原作の特徴を大きく変えるような過度な改変は不可','AI 학습 및 AI 기반 저작물 생성 용도 사용 불가':'AI学習およびAIによる著作物生成への使用は不可','표에 없는 사용 범위는 별도로 문의해 주세요.':'表にない使用範囲は、別途お問い合わせください。','저작권 구매 가격과 세부 조건은 별도 문의가 필요합니다.':'著作権買取の価格と詳細条件は、別途お問い合わせが必要です。','이 의뢰는 비상업용 기준이며, 아래 범위 안에서 사용하실 수 있습니다.':'このご依頼は非商用が基準で、以下の範囲内でご使用いただけます。','상업적 이용(굿즈 제작·판매 등)은 이 요금제에 포함되지 않으며, 저작권을 구매하시면 가능합니다. 가격과 세부 조건은 별도로 문의해 주세요.':'商用利用（グッズの制作・販売など）はこのプランに含まれませんが、著作権を買い取っていただければ可能です。価格と詳細条件は別途お問い合わせください。','이용 범위 비교표':'利用範囲の比較表','항목':'項目','비상업용 의뢰':'非商用のご依頼','저작권 구매 시':'著作権買取の場合','별도 문의':'要相談','방송 플랫폼 내 사용':'配信プラットフォーム内での使用','유튜브 송출/업로드':'YouTubeでの配信・アップロード','굿즈 제작 및 판매':'グッズの制作・販売','타 작가 의뢰 · 3D 제작':'他の作家への依頼・3D制作','모델 양도 · 재판매':'モデルの譲渡・転売','저작권':'著作権','모든 작업물의 저작권은 작가(구울)에게 있습니다.':'すべての作品の著作権は作家（Goul）に帰属します。','모델을 양도·재판매하거나 AI 학습에 사용하는 것은 불가합니다.':'モデルの譲渡・転売やAI学習への使用はできません。','이 밖의 저작권 관련 내용은 별도로 문의해 주세요.':'これ以外の著作権に関する内容は、別途お問い合わせください。','포트폴리오 공개':'ポートフォリオ公開','완성작뿐 아니라 작업 중인 결과물 역시 SNS·유튜브 등에 포트폴리오로 공개될 수 있습니다.':'完成作品だけでなく、制作途中の成果物もSNS・YouTubeなどでポートフォリオとして公開される場合があります。','데뷔 전 비공개 요청은 별도 비용 없이 가능합니다. 원하시면 미리 꼭 알려 주세요.':'デビュー前の非公開のご希望は、追加費用なしで承ります。ご希望の場合は事前に必ずお知らせください。','데뷔 이후에도 비공개를 원하시는 경우 추가금 100,000원(데뷔 후 6개월 기준)이 발생하며, 추가 옵션에서 선택하실 수 있습니다.':'デビュー後も非公開をご希望の場合は、追加料金100,000ウォン（デビュー後6か月基準）が発生し、追加オプションから選択できます。','비공개 요청은 작업 시작 전에 전달해 주셔야 하고, 착수 이후에는 반영이 어려울 수 있습니다.':'非公開のご希望は作業開始前にお伝えいただく必要があり、着手後は反映が難しい場合があります。','일러스트':'イラスト','일러스트 + 리깅':'イラスト + リギング','입금(예약) 후 ~ 스케치 착수 전: 90% 환불':'入金（予約）後～スケッチ着手前：90%返金','스케치 착수 ~ 채색 착수 전: 75% 환불':'スケッチ着手～彩色着手前：75%返金','채색 작업이 시작된 후에는 환불이 불가합니다.':'彩色作業が始まった後は返金できません。','채색 착수 ~ 리깅 착수 전: 일러스트 금액은 환불 불가, 리깅 금액은 90% 환불':'彩色着手～リギング着手前：イラスト代金は返金不可、リギング代金は90%返金','리깅 착수 ~ 얼굴 작업 완료 전(눈 깜빡임, 입 모양 등): 리깅 금액의 50% 환불':'リギング着手～顔の作業完了前（まばたき、口形など）：リギング代金の50%返金','얼굴 작업이 완료된 후에는 환불이 불가합니다.':'顔の作業が完了した後は返金できません。','환불 금액은 실제 결제 금액을 기준으로 하며, 리깅 금액은 일러스트 + 리깅 금액에서 같은 범위의 일러스트 단독 금액을 뺀 금액입니다.':'返金額は実際のお支払い金額を基準とし、リギング代金は「イラスト + リギング」の金額から同じ範囲のイラスト単体の金額を引いた金額です。'};
+const JA={'캐릭터 일러스트':'キャラクターイラスト','Live2D 리깅':'Live2D リギング','Live2D 쇼케이스':'Live2D ショーケース','디자인':'デザイン','등록된 포트폴리오가 없습니다.':'登録されたポートフォリオはまだありません。','예약 가능':'予約可能','마감':'受付終了','문의 · 신청':'お問い合わせ・お申し込み','결제':'お支払い','디자인 · 스케치':'デザイン・スケッチ','1차 컨펌':'1回目の確認','채색 · 완성':'彩色・仕上げ','2차 컨펌':'2回目の確認','파츠 분리 · 추가 제작':'パーツ分け・追加制作','최종본 전달':'最終データのお渡し','파츠 분리 · 리깅':'パーツ分け・リギング','얼굴 작업':'顔のリギング','3차 컨펌':'3回目の確認','완성':'完成','4차 컨펌':'4回目の確認','신청 양식과 참고 이미지로 가능 여부와 일정을 안내드려요.':'申込フォームと参考画像をもとに、可否とスケジュールをご案内します。','견적과 일정을 확인하신 뒤 결제를 진행해요.':'お見積りとスケジュールをご確認いただいた後、お支払いに進みます。','캐릭터 디자인과 러프 스케치를 먼저 잡아요.':'キャラクターデザインとラフスケッチを先に作成します。','스케치를 확인하고 수정 사항을 알려 주세요.':'スケッチをご確認のうえ、修正点をお知らせください。','확정된 스케치로 채색과 마무리를 진행해요.':'確定したスケッチで彩色と仕上げを行います。','완성본을 확인하고 수정 사항을 알려 주세요.':'完成イラストをご確認のうえ、修正点をお知らせください。','파츠를 분리하고 기본 표정 등 추가분을 제작해요.':'パーツを分け、基本表情などの追加分を制作します。','최종 파일을 전달드리고 작업을 마무리해요.':'最終ファイルをお渡しして、作業を終了します。','Live2D용으로 파츠를 분리하고 리깅을 진행해요.':'Live2D用にパーツを分け、リギングを行います。','표정과 얼굴 움직임을 세팅해요.':'表情と顔の動きを設定します。','움직임을 확인하고 수정 사항을 알려 주세요.':'動きをご確認のうえ、修正点をお知らせください。','수정 사항을 반영해 모델을 마무리해요.':'修正を反映してモデルを仕上げます。','최종 확인 후 마지막 수정 사항을 알려 주세요.':'最終確認後、最後の修正点をお知らせください。','얼굴 XY축':'顔 XY軸','얼굴 Z축':'顔 Z軸','몸 XYZ축':'体 XYZ軸','얼굴 페이셜':'顔のフェイシャル','기본 표정 4종':'基本表情 4種','물리효과':'物理演算','최대 45도까지 움직일 수 있습니다.':'最大45度まで動かせます。','눈썹 상하 이동 · 변형<br>눈 깜빡임 · 눈 미소<br>입 모양 12점':'眉の上下移動・変形<br>まばたき・笑い目<br>口形 12点','발그레 / 정색<br>하트눈 / 반짝눈':'頬染め／真顔<br>ハート目／キラキラ目','머리카락 / 눈(표정) / 의상<br>가슴 / 장식 / 호흡':'髪／目（表情）／衣装<br>胸／装飾／呼吸','얼굴/몸 XYZ축':'顔・体 XYZ軸','전신 일러스트 + 리깅':'全身イラスト + リギング','흉상 일러스트 + 리깅':'バストアップイラスト + リギング','전신 일러스트':'全身イラスト','흉상 일러스트':'バストアップイラスト','캐릭터 디자인 포함 + 기본 표정 4종 제작 + 리깅 포함 +VBridger':'キャラクターデザイン込み + 基本表情4種制作 + リギング込み + VBridger','캐릭터 디자인 포함 + 기본 표정 4종 제작':'キャラクターデザイン込み + 基本表情4種制作','<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.':'<b>現在は「イラスト + リギング」基準の金額を表示しています。</b>','추가 디자인 시안 (러프 기준)':'追加デザイン案（ラフ基準）','추가 표정 (기본 표정 제외)':'追加表情（基本表情を除く）','베이스 바디 추가':'ベースボディ追加','신의상 추가':'新衣装追加','신헤어 추가':'新ヘアスタイル追加','팔/손 포즈 추가':'腕・手のポーズ追加','복잡한 장식/디자인':'複雑な装飾・デザイン','삼면도':'三面図','비대칭 포즈 및 디자인':'非対称のポーズ・デザイン','혀':'舌','ON/OFF 의상':'ON/OFF衣装','장식 및 소품':'装飾・小物','눈동자 움직임 추가':'瞳の動き追加','데뷔 이후 비공개':'デビュー後も非公開','데뷔 후 6개월 기준':'デビュー後6か月基準','빠른 마감 (별도 협의)':'特急対応（要相談）','별도 협의':'要相談','양식 복사':'フォームをコピー','복사됨':'コピーしました','복사 실패 · 직접 선택해 주세요':'コピーに失敗しました・手動で選択してください','닫기':'閉じる','더보기':'もっと見る','전체':'すべて','이전':'前へ','다음':'次へ','수량 감소':'数量を減らす','수량 증가':'数量を増やす','사용 범위':'使用範囲','저작권 · 작업물 공개':'著作権・作品の公開','환불 안내':'返金について','방송용 의뢰 기본 포함 사항':'配信用ご依頼に基本で含まれる内容','치지직·SOOP 등 방송 플랫폼 내 방송 송출 가능':'CHZZK・SOOPなどの配信プラットフォームでの配信が可能','방송용 일러스트(프로필 이미지 등)와 팬아트 제작 가능':'配信用イラスト（プロフィール画像など）やファンアートの制作が可能','방송에 쓰는 표·시트 제작을 위한 2차 가공 가능':'配信で使う表・シートの制作のための二次加工が可能','원본의 특징을 크게 바꾸는 과도한 수정은 불가':'原作の特徴を大きく変えるような過度な改変は不可','AI 학습 및 AI 기반 저작물 생성 용도 사용 불가':'AI学習およびAIによる著作物生成への使用は不可','표에 없는 사용 범위는 별도로 문의해 주세요.':'表にない使用範囲は、別途お問い合わせください。','저작권 구매 가격과 세부 조건은 별도 문의가 필요합니다.':'著作権買取の価格と詳細条件は、別途お問い合わせが必要です。','이 의뢰는 비상업용 기준이며, 아래 범위 안에서 사용하실 수 있습니다.':'このご依頼は非商用が基準で、以下の範囲内でご使用いただけます。','상업적 이용(굿즈 제작·판매 등)은 이 요금제에 포함되지 않으며, 저작권을 구매하시면 가능합니다. 가격과 세부 조건은 별도로 문의해 주세요.':'商用利用（グッズの制作・販売など）はこのプランに含まれませんが、著作権を買い取っていただければ可能です。価格と詳細条件は別途お問い合わせください。','이용 범위 비교표':'利用範囲の比較表','항목':'項目','비상업용 의뢰':'非商用のご依頼','저작권 구매 시':'著作権買取の場合','별도 문의':'要相談','방송 플랫폼 내 사용':'配信プラットフォーム内での使用','유튜브 송출/업로드':'YouTubeでの配信・アップロード','굿즈 제작 및 판매':'グッズの制作・販売','타 작가 의뢰 · 3D 제작':'他の作家への依頼・3D制作','모델 양도 · 재판매':'モデルの譲渡・転売','저작권':'著作権','모든 작업물의 저작권은 작가(구울)에게 있습니다.':'すべての作品の著作権は作家（Goul）に帰属します。','모델을 양도·재판매하거나 AI 학습에 사용하는 것은 불가합니다.':'モデルの譲渡・転売やAI学習への使用はできません。','이 밖의 저작권 관련 내용은 별도로 문의해 주세요.':'これ以外の著作権に関する内容は、別途お問い合わせください。','포트폴리오 공개':'ポートフォリオ公開','완성작뿐 아니라 작업 중인 결과물 역시 SNS·유튜브 등에 포트폴리오로 공개될 수 있습니다.':'完成作品だけでなく、制作途中の成果物もSNS・YouTubeなどでポートフォリオとして公開される場合があります。','데뷔 전 비공개 요청은 별도 비용 없이 가능합니다. 원하시면 미리 꼭 알려 주세요.':'デビュー前の非公開のご希望は、追加費用なしで承ります。ご希望の場合は事前に必ずお知らせください。','데뷔 이후에도 비공개를 원하시는 경우 추가금 100,000원(데뷔 후 6개월 기준)이 발생하며, 추가 옵션에서 선택하실 수 있습니다.':'デビュー後も非公開をご希望の場合は、追加料金100,000ウォン（デビュー後6か月基準）が発生し、追加オプションから選択できます。','비공개 요청은 작업 시작 전에 전달해 주셔야 하고, 착수 이후에는 반영이 어려울 수 있습니다.':'非公開のご希望は作業開始前にお伝えいただく必要があり、着手後は反映が難しい場合があります。','일러스트':'イラスト','일러스트 + 리깅':'イラスト + リギング','입금(예약) 후 ~ 스케치 착수 전: 90% 환불':'入金（予約）後～スケッチ着手前：90%返金','스케치 착수 ~ 채색 착수 전: 75% 환불':'スケッチ着手～彩色着手前：75%返金','채색 작업이 시작된 후에는 환불이 불가합니다.':'彩色作業が始まった後は返金できません。','채색 착수 ~ 리깅 착수 전: 일러스트 금액은 환불 불가, 리깅 금액은 90% 환불':'彩色着手～リギング着手前：イラスト代金は返金不可、リギング代金は90%返金','리깅 착수 ~ 얼굴 작업 완료 전(눈 깜빡임, 입 모양 등): 리깅 금액의 50% 환불':'リギング着手～顔の作業完了前（まばたき、口形など）：リギング代金の50%返金','얼굴 작업이 완료된 후에는 환불이 불가합니다.':'顔の作業が完了した後は返金できません。','환불 금액은 실제 결제 금액을 기준으로 하며, 리깅 금액은 일러스트 + 리깅 금액에서 같은 범위의 일러스트 단독 금액을 뺀 금액입니다.':'返金額は実際のお支払い金額を基準とし、リギング代金は「イラスト + リギング」の金額から同じ範囲のイラスト単体の金額を引いた金額です。'};
 let LANG='ko';
 (function(){const nl=(navigator.language||'ko').toLowerCase(),dflt=nl.startsWith('ko')?'ko':nl.startsWith('ja')?'ja':'en',OK=v=>v==='ko'||v==='en'||v==='ja';
 try{const q=new URLSearchParams(location.search).get('lang'),sv=localStorage.getItem('goul-lang');LANG=OK(q)?q:OK(sv)?sv:dflt}catch(e){LANG=dflt}})();
@@ -714,8 +857,7 @@ const flows=[[...F_A,['파츠 분리 · 추가 제작','파츠를 분리하고 �
 const PHASE={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'마무리'},PHASE_R={0:'신청하기',2:'느낌 맞추기',4:'그림 작업',8:'리깅'};
 let tabIdx=0;
 let stepCur=0;
-function steps(k){if(k!==tabIdx)stepCur=0;tabIdx=k;$('#steps').innerHTML=flows[k].map(([n,d,me],i)=>`<li class="st${i===stepCur?' on':''}"><button type="button" data-i="${i}" aria-pressed="${i===stepCur}"><small>${String(i+1).padStart(2,'0')}</small><b>${t(n)}</b>${me?`<em>${t('신청자 확인')}</em>`:''}<p class="sx">${t(d)}</p></button></li>`).join('')}
-$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){stepCur=+b.dataset.i;steps(tabIdx);$(`#steps [data-i="${stepCur}"]`).focus()}});
+function steps(k){if(k!==tabIdx)stepCur=0;tabIdx=k;const P=k?PHASE_R:PHASE,K=Object.keys(P).map(Number);$('#steps').innerHTML=K.map((from,g)=>`<li class="wfg"><h3>${t(P[from])}</h3><ol>${flows[k].slice(from,K[g+1]).map(([n,d,me],j)=>{const i=from+j;return `<li class="st${me?' me':''}${i===stepCur?' on':''}"><div><small>${String(i+1).padStart(2,'0')}</small><b>${t(n)}</b><p class="sx">${t(d)}</p></div></li>`}).join('')}</ol></li>`).join('')}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach((x,i)=>{x.classList.toggle('on',x==b);if(x==b)steps(i)})};
 
 /* ===================== 포트폴리오 ===================== */
@@ -865,7 +1007,7 @@ function optLines(L){const l=optList(L).map(x=>'- '+x.n+(x.q>1?' x'+x.q:'')+(x.d
 function render(){
 opts=[...(isRig()?rigOpts:illustOpts).filter(o=>!(o.fb&&isBust())),...adminOpts];
 $('#od').style.display=isRig()?'':'none';
-$('#od').innerHTML=isRig()?t('<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.<br>리깅 작업이 포함된 요금제 기준으로 추가 옵션 금액이 적용됩니다. 디자인 난이도에 따라 금액이 달라질 수 있으며, 추가 옵션은 할인 대상이 아닙니다.'):'';
+$('#od').innerHTML=isRig()?t('<b>현재 「일러스트 + 리깅」 기준 금액</b>이 표시됩니다.'):'';
 $('#cards').innerHTML=plans.map((p,i)=>`<button class="pc${i==cur?' on':''}" data-i="${i}"><b>${t(p.n)}<i class="tag">30% OFF</i></b><strong><s>${fmt(p.p)}</s>${fmt(Math.round(p.p*(1-DC)))}</strong><small>${t(p.s)}</small></button>`).join('');
 $('#opts').innerHTML=opts.map((o,i)=>{const n=sel.get(i)||0,fx=o.p===0||o.tg,pr=!fx&&n>1?fmt(o.p*n):ol(o,LANG);return `<div class="opt${fx?' tg':''}${n?' on':''}" data-i="${i}"><b>${t(o.n)}${o.d?`<em>${t(o.d)}</em>`:''}</b><span>${pr}</span>${fx?'':`<div class="stp"><button type="button" data-a="-1" aria-label="${t('수량 감소')}">−</button><output>${n}</output><button type="button" data-a="1" aria-label="${t('수량 증가')}">+</button></div>`}</div>`}).join('');
 const c=calc();
@@ -895,7 +1037,7 @@ const RIG=[
 ['얼굴 XY축','최대 45도까지 움직일 수 있습니다.'],
 ['얼굴 Z축','최대 45도까지 움직일 수 있습니다.'],
 ['몸 XYZ축','최대 45도까지 움직일 수 있습니다.'],
-['얼굴 페이셜','눈썹 상하 이동 · 변형 (화남 / 슬픔)<br>눈 깜빡임 · 눈 미소<br>입 모양 12점'],
+['얼굴 페이셜','눈썹 상하 이동 · 변형<br>눈 깜빡임 · 눈 미소<br>입 모양 12점'],
 ['기본 표정 4종','발그레 / 정색<br>하트눈 / 반짝눈'],
 ['물리효과','머리카락 / 눈(표정) / 의상<br>가슴 / 장식 / 호흡']
 ].map((x,i)=>({t:x[0],d:x[1],n:'rig'+String(i+1).padStart(2,'0')}));
@@ -913,7 +1055,7 @@ $('#rimg').addEventListener('touchstart',e=>{rx=e.touches[0].clientX},{passive:t
 $('#rimg').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-rx;if(Math.abs(dx)>40)rigGo(ri+(dx<0?1:-1))},{passive:true});
 const RIG_TEXT=[
 {t:'얼굴/몸 XYZ축',d:'최대 45도까지 움직일 수 있습니다.'},
-{t:'얼굴 페이셜',d:'눈썹 상하 이동 · 변형 (화남 / 슬픔)<br>눈 깜빡임 · 눈 미소<br>입 모양 12점'},
+{t:'얼굴 페이셜',d:'눈썹 상하 이동 · 변형<br>눈 깜빡임 · 눈 미소<br>입 모양 12점'},
 {t:'기본 표정 4종',d:'발그레 / 정색<br>하트눈 / 반짝눈'},
 {t:'물리효과',d:'머리카락 / 눈(표정) / 의상<br>가슴 / 장식 / 호흡'}
 ];
@@ -1124,6 +1266,28 @@ draw();
 })();
 </script>
 <script>
+/* 대표 영상: 화면에 보이면 소리 없이 재생, 썸네일을 누르면 바뀌어요 */
+(()=>{
+const L=SHOWCASE.map(ytParse).filter(Boolean).reverse(),box=document.getElementById('sc'),v=document.getElementById('scv'),th=document.getElementById('sct');
+if(!L.length)return;box.hidden=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,seen=false;
+const play=()=>{v.innerHTML='<iframe src="https://www.youtube.com/embed/'+L[cur].id+'?autoplay=1&mute=1&loop=1&playlist='+L[cur].id+'&rel=0&playsinline=1" title="Live2D showcase" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
+const poster=()=>{v.innerHTML='<button type="button" aria-label="Play">'+ytThumb(L[cur].id)+'</button>';v.firstChild.onclick=play};
+const mark=()=>[...th.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Live2D '+(i+1));b.innerHTML=ytThumb(x.id);b.onclick=()=>{cur=i;mark();play()};th.appendChild(b)});
+mark();poster();
+if(!calm)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!seen){seen=true;o.disconnect();play()}},{threshold:.5}).observe(v);
+})();
+</script>
+<script>
+(()=>{if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const root=document.getElementById('pfg');if(!root)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.closest('.pfv'))return;
+if(e.isIntersecting){v.muted=true;v.playsInline=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+const scan=()=>root.querySelectorAll('.pfi video').forEach(v=>io.observe(v));
+new MutationObserver(scan).observe(root,{childList:true,subtree:true});scan()})();
+</script>
+<script>
 /* 작업 과정: 단계 이름에 맞는 그림 장면을 붙여요 */
 (()=>{
 const R=(c,x,y,w,h,r)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||3}"/>`;
@@ -1145,35 +1309,49 @@ const SCENE=[
  [/./,R('w',30,8,60,64,6)+G('a-paint',R('b',34,12,52,56,3))+`<g transform="translate(0 2)">${face}</g>`+G('a-write',P('y','M84 30l14-18l7 6l-14 18z')+P('s','M84 30l7 6l-12 9z'))]];
 const ul=document.getElementById('steps');
 function add(){
-  [...ul.children].forEach((li,i)=>{if(li.querySelector('.pic'))return;
+  ul.querySelectorAll('.st').forEach((li,i)=>{if(li.querySelector('.pic'))return;
     const d=document.createElement('span');d.className='pic';d.setAttribute('aria-hidden','true');
-    d.innerHTML='<svg viewBox="0 0 120 80">'+SCENE.find(x=>x[0].test(flows[tabIdx][i][0]))[1]+'</svg>';li.querySelector('button').appendChild(d)});
+    d.innerHTML='<svg viewBox="0 0 120 80">'+SCENE.find(x=>x[0].test(flows[tabIdx][i][0]))[1]+'</svg>';li.firstElementChild.appendChild(d)});
 }
 new MutationObserver(add).observe(ul,{childList:true});add();
 })();
 </script>
 <script>
-/* 마우스: 올린 카드만 선택되고, 벗어나면 모두 닫혀요 */
+/* 픽토그램은 마우스를 올린 동안만 움직여요 (터치 제외) */
 (()=>{
+document.querySelectorAll('.trio li').forEach(li=>{li.querySelectorAll('path,circle').forEach(p=>p.setAttribute('pathLength','1'));
+li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')li.classList.add('go')});li.addEventListener('pointerleave',()=>li.classList.remove('go'))});
 const ul=document.getElementById('steps');
-const pick=n=>{stepCur=n;[...ul.children].forEach((li,i)=>{li.classList.toggle('on',i===n);li.querySelector('button').setAttribute('aria-pressed',i===n)})};
-ul.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const li=e.target.closest('.st');if(li)pick([...ul.children].indexOf(li))});
-ul.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pick(0)});
+const set=(e,on)=>{if(e.pointerType!=='mouse')return;const li=e.target.closest('.st');if(li&&!li.contains(e.relatedTarget))li.classList.toggle('hv',on)};
+ul.addEventListener('pointerover',e=>set(e,true));ul.addEventListener('pointerout',e=>set(e,false));
 })();
 </script>
+<button type="button" id="qbar"><span data-en="Estimate" data-ja="お見積り">예상 견적</span><b></b></button>
 <script>
-/* 대표 영상: 화면에 보이면 소리 없이 재생, 썸네일을 누르면 바뀌어요 */
-(()=>{
-const L=SHOWCASE.map(ytParse).filter(Boolean).reverse(),box=document.getElementById('sc'),v=document.getElementById('scv'),th=document.getElementById('sct');
-if(!L.length)return;box.hidden=false;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,seen=false;
-const play=()=>{v.innerHTML='<iframe src="https://www.youtube.com/embed/'+L[cur].id+'?autoplay=1&mute=1&loop=1&playlist='+L[cur].id+'&rel=0&playsinline=1" title="Live2D showcase" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'};
-const poster=()=>{v.innerHTML='<button type="button" aria-label="Play">'+ytThumb(L[cur].id)+'</button>';v.firstChild.onclick=play};
-const mark=()=>[...th.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
-L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Live2D '+(i+1));b.innerHTML=ytThumb(x.id);b.onclick=()=>{cur=i;mark();play()};th.appendChild(b)});
-mark();poster();
-if(!calm)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!seen){seen=true;o.disconnect();play()}},{threshold:.5}).observe(v);
-})();
+/* 모바일: 가격안내를 보는 동안 합계를 아래에 고정 */
+(()=>{const bar=document.getElementById('qbar'),sec=document.getElementById('price'),q=sec.querySelector('.quote'),sum=document.getElementById('qs');
+const up=()=>{const r=sec.getBoundingClientRect(),y=q.getBoundingClientRect().top;bar.querySelector('b').textContent=sum.textContent;
+bar.classList.toggle('show',r.top<innerHeight*.5&&y>innerHeight-80&&r.bottom>innerHeight&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))};
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);addEventListener('focusin',up);addEventListener('focusout',up);
+new MutationObserver(up).observe(sum,{childList:true,characterData:true,subtree:true});
+bar.onclick=()=>q.scrollIntoView({behavior:'smooth'})})();
+</script>
+<script>
+/* 신청양식을 3단계로 나눠 보여줘요 (입력값은 그대로 유지) */
+(()=>{const form=document.querySelector('#price .bc.form');if(!form)return;
+const kids=[...form.children],lb=kids.filter(c=>c.tagName==='LABEL'),cut=[0,kids.indexOf(lb[3]),kids.indexOf(lb[5]),kids.length];
+const el=(tag,cls)=>{const x=document.createElement(tag);x.className=cls;if(tag==='button')x.type='button';return x};
+const nav=el('div','fnav'),btm=el('div','fbtm'),prev=el('button','pv'),next=el('button','nx');
+const panes=[0,1,2].map(i=>{const p=el('div','fpane');p.append(...kids.slice(cut[i],cut[i+1]));return p});
+const tabs=panes.map(()=>el('button',''));let cur=0;
+const TX={ko:['원하는 느낌','캐릭터 이야기','요청 사항','이전','다음'],en:['The mood','Your character','Requests','Back','Next'],ja:['イメージ','キャラクター','ご要望','戻る','次へ']};
+const draw=()=>{const x=TX[(document.documentElement.lang||'ko').slice(0,2)]||TX.ko;
+tabs.forEach((b,i)=>{b.textContent=x[i];i===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');panes[i].hidden=i!==cur});
+prev.textContent=x[3];next.textContent=x[4];prev.hidden=cur===0;next.hidden=cur===2;btm.style.display=''};
+const go=i=>{cur=i;draw();if(form.getBoundingClientRect().top<0)form.scrollIntoView()};
+tabs.forEach((b,i)=>b.onclick=()=>go(i));prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+nav.append(...tabs);btm.append(prev,next);form.append(nav,...panes,btm);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});draw()})();
 </script>
 </body>
 </html>
