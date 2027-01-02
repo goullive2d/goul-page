@@ -735,12 +735,10 @@ p,li span{text-wrap:pretty}
 .trio li+li{padding-left:12px;border-left:1px solid var(--line)}
 .trio i{width:40px;height:40px;margin:0 0 16px}
 .trio b{font-size:16px;letter-spacing:-.03em}.trio li span{font-size:14px;line-height:1.55}
-/* 판매 모델: 왼쪽 그림, 오른쪽 정보 */
-.mdi{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.mdp{aspect-ratio:auto;height:100%;min-height:320px;border-right:1px solid var(--ink);border-bottom:0}
-.mdt{padding:18px 14px}.mdt h3{margin-top:10px;font-size:20px}
-.mds{margin-top:12px;font-size:14px}.mds p{display:block;margin-bottom:8px}.mds b{display:block}
-.mdt dl{margin-top:auto}.mdt dl div{font-size:14px}.mdt .sum dd{font-size:19px;letter-spacing:-.03em}
+/* 판매 모델: 그림을 크게, 정보는 아래에 짧게 */
+.mdp{aspect-ratio:3/4;background:#fff}
+.mdt{padding:20px 18px}.mdt h3{margin-top:10px}
+.mds{margin-top:12px}.mds p{margin-bottom:4px}
 /* 작업과정: 2칸 */
 #steps .wfg{gap:18px;padding:32px 0}
 #steps ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
@@ -754,9 +752,19 @@ p,li span{text-wrap:pretty}
 #opts .opt:not(.tg)>span{min-width:0;font-size:15px}
 .stp{gap:0}.stp button{width:36px;height:36px}.stp output{min-width:24px}
 }
-#price .pc strong,.mdt .sum dd{white-space:nowrap}
-@media (max-width:374px){.trio b{font-size:14px;letter-spacing:-.05em}.trio li,.trio li+li{padding-right:6px}.trio li+li{padding-left:8px}.mdt .sum dd{font-size:16px}#cards .pc{padding:14px 11px}#price .pc b{font-size:14px;letter-spacing:-.03em;padding-right:22px}#price #cards .pc strong{font-size:18px}#price .pc strong s{font-size:13px}#opts .opt:not(.tg)>b,#opts .opt:not(.tg)>span{font-size:14px;letter-spacing:-.03em}.stp button{width:32px}#price .pc b{padding-right:30px}#incl{padding-left:8px;padding-right:8px}#incl ul{gap:4px}#incl li{min-width:0;font-size:13px;letter-spacing:-.04em}}
+#price .pc strong{white-space:nowrap}
+@media (max-width:374px){.trio b{font-size:14px;letter-spacing:-.05em}.trio li,.trio li+li{padding-right:6px}.trio li+li{padding-left:8px}#cards .pc{padding:14px 11px}#price .pc b{font-size:14px;letter-spacing:-.03em;padding-right:22px}#price #cards .pc strong{font-size:18px}#price .pc strong s{font-size:13px}#opts .opt:not(.tg)>b,#opts .opt:not(.tg)>span{font-size:14px;letter-spacing:-.03em}.stp button{width:32px}#price .pc b{padding-right:30px}#incl{padding-left:8px;padding-right:8px}#incl ul{gap:4px}#incl li{min-width:0;font-size:13px;letter-spacing:-.04em}}
 @media (max-width:900px){#opts .opt.tg{flex-wrap:nowrap}#opts .opt.tg b{flex:1 1 0}#opts .opt.tg span{min-width:0}}
+/* 모바일 포트폴리오: 큰 그림을 옆으로 넘겨 봐요 */
+@media (max-width:700px){
+.pfgrid,.pfgrid.tall{display:flex;gap:12px;margin:0 -16px;padding:0 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pfgrid::-webkit-scrollbar{display:none}
+.pfgrid .pfi{flex:0 0 88%;width:auto;border-radius:14px;scroll-snap-align:start}
+.pfgrid.tall .pfi{flex-basis:68%}
+.pfgrid .pfi:only-child{flex-basis:100%}
+.pfsec.live{margin:0 -16px;padding:22px 16px 14px;border-radius:0}
+.port #rimg{aspect-ratio:1/1}.port #rimg :is(img,video){object-fit:cover}
+}
 </style>
 </head>
 <body>
@@ -968,7 +976,7 @@ function pfR(){
     const L=PF.filter(i=>i.prefix===x.prefix);if(!L.length)return'';
     /* 분류의 가운데 작품이 세로형이면 1:2, 아니면 16:9 */
     const tall=x.prefix==='design'||L.map(i=>(i.w||16)/(i.h||9)).sort((a,b)=>a-b)[L.length>>1]<1;
-    const n=pfOpen[x.prefix]?L.length:(tall&&!mob?5:6);
+    const n=mob||pfOpen[x.prefix]?L.length:tall?5:6;
     return `<div class="pfsec ${x.prefix}"><h3>${t(x.title)}<em>${L.length}</em></h3><div class="pfgrid${tall?' tall':''}">${L.slice(0,n).map((it,i)=>`<button type="button" class="pfi" data-c="${x.prefix}" data-i="${i}" aria-label="${t(x.title)} ${it.num}">${it.kind==='video'?`<video src="${it.s}#t=0.1" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${it.s}" alt="" loading="lazy" decoding="async" draggable="false">`}</button>`).join('')}</div>${L.length>n?`<button type="button" class="pfmore" data-m="${x.prefix}">${t('더 보기')} (${L.length-n})</button>`:''}</div>`}).join('');
 }
 function pfGo(n){if(!PV.length)return;pi=(n+PV.length)%PV.length}
