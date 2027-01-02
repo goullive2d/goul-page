@@ -534,6 +534,20 @@ html[lang="ja"] body{line-break:strict;overflow-wrap:anywhere;word-break:auto-ph
 .sl-lg .sd:not(.f){border:0;background:#dbe5ff}
 @keyframes slglow{0%,100%{box-shadow:0 0 0 0 rgba(39,98,255,0)}50%{box-shadow:0 0 14px 3px rgba(39,98,255,.5)}}
 @media (prefers-reduced-motion:reduce){.slc,.slc .sd{animation:none!important;transition:none;transform:none!important}}
+/* 리깅 포함 목록 */
+.bk.one .port{display:flex;flex-direction:column;gap:14px;height:auto}
+.port #rl{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;max-height:none;overflow:visible}
+#rl button{flex:1 1 auto;padding:12px 18px;border-radius:99px;background:var(--soft);text-align:center;white-space:nowrap}
+#rl small{display:none}
+#rl button.on{background:var(--blue);color:#fff}
+.port #rimg{width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--blue-l)}
+.bk.one>.port+.bc{margin-top:14px!important;padding:0;border:0}
+.bc:has(#rinc) h4{display:none}
+#rinc{gap:10px}
+#rinc>div{padding:20px;border-radius:20px;background:var(--soft)}
+#rinc b{margin-bottom:8px;font-size:15px;color:var(--blue)}
+#rinc span{font-size:13px;color:var(--ink)}
+@media (max-width:700px){#rl button{padding:9px 12px}#rl b{font-size:12px}.port #rimg{border-radius:14px}#rinc{grid-template-columns:repeat(2,minmax(0,1fr))}#rinc>div{padding:14px;border-radius:14px}}
 </style>
 </head>
 <body>
